@@ -1,11 +1,12 @@
 /**
  * ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3 โรงเรียนจอมทอง
- * แสดงผลเลขอราบิกทั้งระบบ + เชื่อมต่อ Google Sheets และ Google Drive
+ * เชื่อมต่อฐานข้อมูล Google Sheets โดยตรง (SHEET_ID: 1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE)
+ * รองรับระบบ Login แยกสิทธิ์ ครู (Teacher) และ นักเรียน (Student) + Google Drive PDF
  * พัฒนาโดย ครูปัง :: ประจักษ์ ศรีวิทะ © 2026
  */
 
+const SHEET_ID = '1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE';
 const APP_TITLE = 'ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3 โรงเรียนจอมทอง';
-const DB_NAME = 'ฐานข้อมูลลูกเสือ_เนตรนารี_ม1-3_โรงเรียนจอมทอง_2570';
 const DRIVE_FOLDER_NAME = 'รายงานกิจกรรมลูกเสือ_โรงเรียนจอมทอง';
 
 function doGet(e) {
@@ -16,42 +17,34 @@ function doGet(e) {
 }
 
 /**
- * เชื่อมต่อหรือสร้างฐานข้อมูล Google Sheets อัตโนมัติ
+ * เปิดฐานข้อมูลจาก SHEET_ID ที่กำหนด และสร้างชีตย่อยทั้ง 4 ชีตอัตโนมัติหากยังไม่มี
  */
 function getOrCreateDatabase() {
-  const props = PropertiesService.getScriptProperties();
-  let ssId = props.getProperty('SCOUT_DB_ID');
-  let ss = null;
+  const ss = SpreadsheetApp.openById(SHEET_ID);
 
-  if (ssId) {
-    try {
-      ss = SpreadsheetApp.openById(ssId);
-    } catch (err) {
-      ss = null;
-    }
+  // 1. ชีตข้อมูลครูผู้กำกับ (Teachers)
+  let teacherSheet = ss.getSheetByName('Teachers');
+  if (!teacherSheet) {
+    teacherSheet = ss.insertSheet('Teachers');
+    teacherSheet.appendRow(['Username', 'Password', 'ชื่อ - สกุล', 'ตำแหน่ง']);
+    teacherSheet.getRange('A1:D1').setFontWeight('bold').setBackground('#0c4a6e').setFontColor('#ffffff');
+    teacherSheet.setFrozenRows(1);
+    teacherSheet.getRange('A2:B2').setNumberFormat('@');
+    teacherSheet.appendRow(['0301', '0301', 'นายประจักษ์  ศรีวิทะ', 'ครูผู้กำกับลูกเสือ']);
   }
 
-  if (!ss) {
-    ss = SpreadsheetApp.getActiveSpreadsheet();
-  }
-
-  if (!ss) {
-    ss = SpreadsheetApp.create(DB_NAME);
-    props.setProperty('SCOUT_DB_ID', ss.getId());
-  } else {
-    props.setProperty('SCOUT_DB_ID', ss.getId());
-  }
-
-  // 1. ชีตรายชื่อลูกเสือ-เนตรนารี
+  // 2. ชีตรายชื่อลูกเสือ-เนตรนารี (Students)
   let studentSheet = ss.getSheetByName('Students');
   if (!studentSheet) {
     studentSheet = ss.insertSheet('Students');
     studentSheet.appendRow(['เลขที่', 'รหัสประจำตัว', 'ชื่อ - สกุล', 'ชั้น', 'ห้อง', 'หมู่', 'กอง', 'ผกก.']);
     studentSheet.getRange('A1:H1').setFontWeight('bold').setBackground('#0284c7').setFontColor('#ffffff');
     studentSheet.setFrozenRows(1);
+    studentSheet.getRange('B2:B2').setNumberFormat('@');
+    studentSheet.appendRow([1, '24032', 'เด็กชายธนพล ใจมณี', 'ม.1', '1', '1', '1', 'นายประจักษ์  ศรีวิทะ']);
   }
 
-  // 2. ชีตคะแนนและผลการประเมิน
+  // 3. ชีตคะแนนและผลการประเมิน (Scores)
   let scoreSheet = ss.getSheetByName('Scores');
   if (!scoreSheet) {
     scoreSheet = ss.insertSheet('Scores');
@@ -64,7 +57,7 @@ function getOrCreateDatabase() {
     scoreSheet.setFrozenRows(1);
   }
 
-  // 3. ชีตตั้งค่าหัวเอกสารแต่ละฐาน
+  // 4. ชีตตั้งค่าหัวเอกสารแต่ละฐาน (MetaSettings)
   let metaSheet = ss.getSheetByName('MetaSettings');
   if (!metaSheet) {
     metaSheet = ss.insertSheet('MetaSettings');
@@ -73,17 +66,74 @@ function getOrCreateDatabase() {
     metaSheet.setFrozenRows(1);
   }
 
-  // ลบ Sheet1 เริ่มต้นหากไม่ได้ใช้งาน
-  const defaultSheet = ss.getSheetByName('Sheet1') || ss.getSheetByName('แผ่นที่1');
-  if (defaultSheet && ss.getSheets().length > 1) {
-    ss.deleteSheet(defaultSheet);
-  }
-
   return ss;
 }
 
 /**
- * โหลดข้อมูลทั้งหมดไปยังหน้าเว็บแอป
+ * ตรวจสอบการเข้าสู่ระบบ (Login) สำหรับทั้ง ครู (Teacher) และ นักเรียน (Student)
+ */
+function authenticateUser(username, password) {
+  try {
+    const u = String(username || '').trim();
+    const p = String(password || '').trim();
+
+    if (!u || !p) {
+      return { status: 'error', message: 'กรุณากรอก Username และ Password ให้ครบถ้วน' };
+    }
+
+    const ss = getOrCreateDatabase();
+
+    // 1. ตรวจสอบจากชีต Teachers
+    const teacherSheet = ss.getSheetByName('Teachers');
+    const teacherRows = teacherSheet.getDataRange().getValues();
+    for (let i = 1; i < teacherRows.length; i++) {
+      const dbUser = String(teacherRows[i][0] || '').trim();
+      const dbPass = String(teacherRows[i][1] || '').trim();
+      if (dbUser === u && dbPass === p) {
+        return {
+          status: 'success',
+          role: 'teacher',
+          user: {
+            username: dbUser,
+            name: String(teacherRows[i][2] || '').trim(),
+            position: String(teacherRows[i][3] || 'ครูผู้กำกับลูกเสือ').trim()
+          }
+        };
+      }
+    }
+
+    // 2. ตรวจสอบจากชีต Students (ใช้รหัสประจำตัวเป็นทั้ง Username และ Password)
+    const studentSheet = ss.getSheetByName('Students');
+    const studentRows = studentSheet.getDataRange().getValues();
+    for (let i = 1; i < studentRows.length; i++) {
+      const sid = String(studentRows[i][1] || '').trim();
+      if (sid && sid === u && sid === p) {
+        return {
+          status: 'success',
+          role: 'student',
+          user: {
+            username: sid,
+            id: sid,
+            no: Number(studentRows[i][0]) || i,
+            name: String(studentRows[i][2] || '').trim(),
+            grade: String(studentRows[i][3] || '').trim(),
+            room: String(studentRows[i][4] || '').trim(),
+            patrol: String(studentRows[i][5] || '').trim(),
+            troop: String(studentRows[i][6] || '').trim(),
+            leader: String(studentRows[i][7] || '').trim()
+          }
+        };
+      }
+    }
+
+    return { status: 'error', message: 'ชื่อผู้ใช้ (Username) หรือรหัสผ่าน (Password) ไม่ถูกต้อง' };
+  } catch (e) {
+    return { status: 'error', message: 'เกิดข้อผิดพลาดในการเชื่อมต่อชีต: ' + e.toString() };
+  }
+}
+
+/**
+ * โหลดข้อมูลทั้งหมดจาก Google Sheets ไปยังหน้าเว็บแอป
  */
 function getInitialData() {
   try {
@@ -98,20 +148,20 @@ function getInitialData() {
       if (!studentRows[i][1]) continue;
       students.push({
         no: Number(studentRows[i][0]) || i,
-        id: String(studentRows[i][1]),
-        name: String(studentRows[i][2]),
-        grade: String(studentRows[i][3]),
-        room: String(studentRows[i][4]),
-        patrol: String(studentRows[i][5]),
-        troop: String(studentRows[i][6]),
-        leader: String(studentRows[i][7])
+        id: String(studentRows[i][1]).trim(),
+        name: String(studentRows[i][2]).trim(),
+        grade: String(studentRows[i][3]).trim(),
+        room: String(studentRows[i][4]).trim(),
+        patrol: String(studentRows[i][5]).trim(),
+        troop: String(studentRows[i][6]).trim(),
+        leader: String(studentRows[i][7]).trim()
       });
     }
 
     const scoreRows = scoreSheet.getDataRange().getValues();
     const records = {};
     for (let i = 1; i < scoreRows.length; i++) {
-      const sid = String(scoreRows[i][0]);
+      const sid = String(scoreRows[i][0]).trim();
       if (!sid) continue;
       records[sid] = {
         attendance: scoreRows[i][1] || 'เข้าร่วมกิจกรรม',
@@ -147,7 +197,7 @@ function getInitialData() {
 }
 
 /**
- * บันทึกข้อมูลรายชื่อลูกเสือลง Google Sheets
+ * บันทึกข้อมูลรายชื่อลูกเสือแบบ Batch ลงชีต Students
  */
 function syncStudentsToSheet(students) {
   try {
@@ -159,9 +209,19 @@ function syncStudentsToSheet(students) {
 
     if (students && students.length > 0) {
       const rows = students.map(s => [
-        s.no, String(s.id), s.name, s.grade, s.room, String(s.patrol), String(s.troop), s.leader
+        Number(s.no) || 0,
+        String(s.id || '').trim(),
+        String(s.name || '').trim(),
+        String(s.grade || '').trim(),
+        String(s.room || '').trim(),
+        String(s.patrol || '').trim(),
+        String(s.troop || '').trim(),
+        String(s.leader || '').trim()
       ]);
-      sheet.getRange(2, 1, rows.length, 8).setValues(rows);
+      const dataRange = sheet.getRange(2, 1, rows.length, 8);
+      sheet.getRange(2, 2, rows.length, 1).setNumberFormat('@');
+      sheet.getRange(2, 5, rows.length, 3).setNumberFormat('@');
+      dataRange.setValues(rows);
     }
     return { status: 'success', count: students.length };
   } catch (e) {
@@ -170,7 +230,7 @@ function syncStudentsToSheet(students) {
 }
 
 /**
- * บันทึกข้อมูลคะแนนและหัวเอกสารลง Google Sheets
+ * บันทึกข้อมูลคะแนนและหัวเอกสารลงชีต Scores และ MetaSettings
  */
 function syncRecordsToSheet(records, meta) {
   try {
@@ -205,6 +265,7 @@ function syncRecordsToSheet(records, meta) {
           nowStr
         ];
       });
+      scoreSheet.getRange(2, 1, rows.length, 1).setNumberFormat('@');
       scoreSheet.getRange(2, 1, rows.length, 11).setValues(rows);
     }
 
