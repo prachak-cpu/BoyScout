@@ -163,636 +163,1021 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
 
-  <!-- Main Wrapper -->
-  <div>
-    <!-- Top Header Banner -->
-    <header class="bg-gradient-to-r from-sea-800 via-sea-700 to-ocean-700 text-white shadow-lg border-b-4 border-ocean-400 no-print">
-      <div class="max-w-7xl mx-auto px-4 py-5">
-        <div class="flex flex-col items-center text-center">
-          <!-- Centered Logo 150px -->
-          <div class="bg-white/95 p-2.5 rounded-2xl shadow-md mb-3 border border-sea-200">
-            <img
-              src="https://i.ibb.co/MySKSrDP/ctr.png"
-              alt="โลโก้โรงเรียนจอมทอง"
-              style="width: 150px; height: auto;"
-              class="mx-auto block object-contain"
-            />
+  <!-- ======================================================================= -->
+  <!-- LOGIN GATE SCREEN (สำหรับครู Teacher และ นักเรียน Student)              -->
+  <!-- ======================================================================= -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-sea-200 overflow-hidden">
+      <!-- Top Card Header -->
+      <div class="bg-gradient-to-r from-sea-800 via-sea-700 to-ocean-700 text-white px-6 py-6 text-center border-b-4 border-ocean-400">
+        <div class="bg-white p-2 rounded-2xl shadow-md inline-block mb-3">
+          <img
+            src="https://i.ibb.co/MySKSrDP/ctr.png"
+            alt="โลโก้โรงเรียนจอมทอง"
+            style="width: 110px; height: auto;"
+            class="mx-auto block object-contain"
+          />
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold leading-snug">
+          ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่<br>และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
+        </h1>
+        <p class="text-xs sm:text-sm text-sea-100 mt-1">
+          โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่
+        </p>
+      </div>
+
+      <!-- Role Switch Tabs -->
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-sea-100/80 rounded-2xl border border-sea-200">
+          <button
+            type="button"
+            id="role-tab-teacher"
+            onclick="selectLoginRole('teacher')"
+            class="py-2.5 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition bg-white text-sea-900 shadow cursor-pointer"
+          >
+            <i class="fa-solid fa-chalkboard-user text-ocean-600"></i>
+            <span>สำหรับครู (Teacher)</span>
+          </button>
+          <button
+            type="button"
+            id="role-tab-student"
+            onclick="selectLoginRole('student')"
+            class="py-2.5 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition text-slate-600 hover:text-sea-900 cursor-pointer"
+          >
+            <i class="fa-solid fa-user-graduate text-sea-600"></i>
+            <span>สำหรับนักเรียน (Student)</span>
+          </button>
+        </div>
+
+        <!-- Role Description Banner -->
+        <div id="login-role-hint" class="bg-sea-50 border border-sea-200 rounded-xl px-3.5 py-2.5 text-xs text-sea-900 leading-relaxed">
+          <i class="fa-solid fa-circle-info text-ocean-600 mr-1"></i>
+          <strong>สำหรับครูผู้กำกับ:</strong> กรอกรหัสประจำตัวครู (Username) และรหัสผ่าน (Password) เพื่อบันทึกคะแนนและจัดการข้อมูล
+        </div>
+
+        <!-- Error Message Box -->
+        <div id="login-error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-700 rounded-xl px-3.5 py-2.5 text-xs font-bold flex items-center gap-2">
+          <i class="fa-solid fa-circle-exclamation text-sm"></i>
+          <span id="login-error-text">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</span>
+        </div>
+
+        <!-- Login Form -->
+        <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label for="login-username" id="login-username-label" class="block text-xs font-extrabold text-sea-900 mb-1.5">
+              ชื่อผู้ใช้ (Username ครู)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sea-500">
+                <i class="fa-solid fa-id-badge"></i>
+              </span>
+              <input
+                type="text"
+                id="login-username"
+                required
+                autocomplete="username"
+                placeholder="เช่น 0301"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-sea-200 bg-sea-50/40 text-sm font-bold text-slate-900 focus:outline-none focus:border-ocean-600 focus:bg-white transition"
+              />
+            </div>
           </div>
 
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-ocean-100 text-xs sm:text-sm font-medium mb-1.5 border border-white/20">
-            <i class="fa-solid fa-campground text-ocean-300"></i>
-            <span>งานกิจกรรมพัฒนาผู้เรียน • ณ ค่ายลูกเสือชั่วคราวน้ำพุร้อนเทพพนม อำเภอแม่แจ่ม จังหวัดเชียงใหม่</span>
+          <div>
+            <label for="login-password" id="login-password-label" class="block text-xs font-extrabold text-sea-900 mb-1.5">
+              รหัสผ่าน (Password)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sea-500">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+              <input
+                type="password"
+                id="login-password"
+                required
+                autocomplete="current-password"
+                placeholder="กรอกรหัสผ่าน..."
+                class="w-full pl-10 pr-11 py-2.5 rounded-xl border-2 border-sea-200 bg-sea-50/40 text-sm font-bold text-slate-900 focus:outline-none focus:border-ocean-600 focus:bg-white transition"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility()"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-sea-700 cursor-pointer"
+                title="แสดง/ซ่อนรหัสผ่าน"
+              >
+                <i id="login-eye-icon" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
           </div>
 
-          <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide drop-shadow">
-            ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
-          </h1>
-          <p class="text-sea-100 text-sm sm:text-base mt-1 font-medium">
-            โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่
+          <button
+            type="submit"
+            id="login-submit-btn"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-sea-700 to-ocean-600 hover:from-sea-800 hover:to-ocean-700 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </form>
+
+        <!-- Quick Test Accounts Box -->
+        <div class="pt-3 border-t border-slate-200">
+          <p class="text-[11px] font-bold text-slate-500 text-center mb-2">
+            บัญชีทดสอบระบบ (คลิกเพื่อกรอกและเข้าสู่ระบบทันที)
           </p>
-
-          <!-- Connection & Sync Status Bar -->
-          <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100">
-              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-              <span id="sync-status-text">พร้อมใช้งาน (LocalStorage + Google Cloud)</span>
-            </span>
-            <button onclick="syncWithGoogleCloud(true)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 transition cursor-pointer">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span>ซิงค์ข้อมูล Google Sheets</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="quickDemoLogin('teacher', '0301', '0301')"
+              class="px-3 py-2 rounded-xl bg-sea-50 hover:bg-sea-100 border border-sea-300 text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] font-extrabold text-sea-800 flex items-center gap-1">
+                <i class="fa-solid fa-user-tie text-ocean-600"></i>
+                <span>ครู: 0301 / 0301</span>
+              </div>
+              <div class="text-[11px] text-slate-600 truncate">นายประจักษ์  ศรีวิทะ</div>
             </button>
-            <a id="open-sheet-link" href="#" target="_blank" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-500 hover:bg-ocean-400 text-white font-semibold transition">
-              <i class="fa-solid fa-table"></i>
-              <span>เปิดไฟล์ Google Sheets</span>
-            </a>
+            <button
+              type="button"
+              onclick="quickDemoLogin('student', '24032', '24032')"
+              class="px-3 py-2 rounded-xl bg-ocean-50 hover:bg-ocean-100 border border-ocean-300 text-left transition cursor-pointer"
+            >
+              <div class="text-[11px] font-extrabold text-ocean-900 flex items-center gap-1">
+                <i class="fa-solid fa-user-graduate text-sea-600"></i>
+                <span>นักเรียน: 24032</span>
+              </div>
+              <div class="text-[11px] text-slate-600 truncate">เด็กชายธนพล ใจมณี</div>
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Primary Navigation Tabs -->
-      <nav class="bg-sea-900/60 backdrop-blur-md border-t border-white/15">
-        <div class="max-w-7xl mx-auto px-3 overflow-x-auto">
-          <div class="flex items-center justify-start md:justify-center gap-1.5 py-2 min-w-max">
-            <button onclick="switchMainTab('dashboard')" id="tab-btn-dashboard" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-white text-sea-800 shadow">
-              <i class="fa-solid fa-chart-pie text-ocean-600"></i>
-              <span>หน้า Dashboard ภาพรวมคะแนน</span>
+      <div class="bg-sea-900 text-sea-100 text-center py-2.5 px-4 text-xs font-semibold">
+        พัฒนาโดย ครูปัง :: ประจักษ์  ศรีวิทะ &copy; 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- AUTHENTICATED APPLICATION SHELL                                         -->
+  <!-- ======================================================================= -->
+  <div id="app-shell" class="hidden flex-col justify-between min-h-screen">
+    <div>
+      <!-- Top Header Banner -->
+      <header class="bg-gradient-to-r from-sea-800 via-sea-700 to-ocean-700 text-white shadow-lg border-b-4 border-ocean-400 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+          <!-- User Session Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/15 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+              <span id="header-role-badge" class="px-2.5 py-1 rounded-lg bg-ocean-500 text-white font-extrabold text-xs">
+                <i class="fa-solid fa-chalkboard-user mr-1"></i>ครูผู้กำกับ
+              </span>
+              <span class="font-bold text-white" id="header-user-name">นายประจักษ์  ศรีวิทะ</span>
+              <span class="text-sea-200 font-mono text-xs" id="header-user-id">(รหัส: 0301)</span>
+            </div>
+            <button
+              onclick="logoutUser()"
+              class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition cursor-pointer"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>ออกจากระบบ</span>
             </button>
-            <button onclick="switchMainTab('record')" id="tab-btn-record" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
-              <i class="fa-solid fa-clipboard-check text-ocean-300"></i>
-              <span>หน้าบันทึกกิจกรรมลูกเสือ</span>
-            </button>
-            <button onclick="switchMainTab('report')" id="tab-btn-report" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
-              <i class="fa-solid fa-print text-ocean-300"></i>
-              <span>หน้าพิมพ์รายงาน / ส่งออก</span>
-            </button>
-            <button onclick="switchMainTab('students')" id="tab-btn-students" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
-              <i class="fa-solid fa-users-gear text-ocean-300"></i>
-              <span>จัดการข้อมูลลูกเสือ-เนตรนารี</span>
-            </button>
+          </div>
+
+          <div class="flex flex-col items-center text-center">
+            <!-- Centered Logo 150px -->
+            <div class="bg-white/95 p-2.5 rounded-2xl shadow-md mb-3 border border-sea-200">
+              <img
+                src="https://i.ibb.co/MySKSrDP/ctr.png"
+                alt="โลโก้โรงเรียนจอมทอง"
+                style="width: 150px; height: auto;"
+                class="mx-auto block object-contain"
+              />
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-ocean-100 text-xs sm:text-sm font-medium mb-1.5 border border-white/20">
+              <i class="fa-solid fa-campground text-ocean-300"></i>
+              <span>งานกิจกรรมพัฒนาผู้เรียน • ค่ายลูกเสือชั่วคราวบ่อน้ำพุร้อนเทพพนม</span>
+            </div>
+
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide drop-shadow">
+              ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
+            </h1>
+            <p class="text-sea-100 text-sm sm:text-base mt-1 font-medium">
+              โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่
+            </p>
+
+            <!-- Connection & Sync Status Bar (Teacher Only) -->
+            <div id="teacher-cloud-bar" class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+              <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span id="sync-status-text">พร้อมเชื่อมต่อ Google Sheets</span>
+              </span>
+              <button onclick="syncWithGoogleCloud(true)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 transition cursor-pointer">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>ซิงค์ข้อมูล Google Sheets</span>
+              </button>
+              <a
+                id="open-sheet-link"
+                href="https://docs.google.com/spreadsheets/d/1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE/edit"
+                target="_blank"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-500 hover:bg-ocean-400 text-white font-semibold transition"
+              >
+                <i class="fa-solid fa-table"></i>
+                <span>เปิดไฟล์ Google Sheets ฐานข้อมูล</span>
+              </a>
+            </div>
           </div>
         </div>
-      </nav>
-    </header>
 
-    <!-- Main Workspace -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-6">
-
-      <!-- ===================================================================== -->
-      <!-- VIEW 1: DASHBOARD ภาพรวมคะแนนลูกเสือ (เลขอราบิก)                        -->
-      <!-- ===================================================================== -->
-      <section id="view-dashboard" class="space-y-6">
-
-        <!-- KPI Stat Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sea-200 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-sea-100 text-sea-600 flex items-center justify-center text-xl shrink-0">
-              <i class="fa-solid fa-users"></i>
-            </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-500">ลูกเสือ-เนตรนารีทั้งหมด</p>
-              <p class="text-2xl font-extrabold text-sea-800" id="kpi-total-students">0 คน</p>
+        <!-- Primary Navigation Tabs (Teacher Role) -->
+        <nav id="teacher-nav-bar" class="bg-sea-900/60 backdrop-blur-md border-t border-white/15">
+          <div class="max-w-7xl mx-auto px-3 overflow-x-auto">
+            <div class="flex items-center justify-start md:justify-center gap-1.5 py-2 min-w-max">
+              <button onclick="switchMainTab('dashboard')" id="tab-btn-dashboard" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-white text-sea-800 shadow">
+                <i class="fa-solid fa-chart-pie text-ocean-600"></i>
+                <span>หน้า Dashboard ภาพรวมคะแนน</span>
+              </button>
+              <button onclick="switchMainTab('record')" id="tab-btn-record" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
+                <i class="fa-solid fa-clipboard-check text-ocean-300"></i>
+                <span>หน้าบันทึกกิจกรรมลูกเสือ</span>
+              </button>
+              <button onclick="switchMainTab('report')" id="tab-btn-report" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
+                <i class="fa-solid fa-print text-ocean-300"></i>
+                <span>หน้าพิมพ์รายงาน / ส่งออก</span>
+              </button>
+              <button onclick="switchMainTab('students')" id="tab-btn-students" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
+                <i class="fa-solid fa-users-gear text-ocean-300"></i>
+                <span>จัดการข้อมูลลูกเสือ-เนตรนารี</span>
+              </button>
             </div>
           </div>
+        </nav>
+      </header>
 
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-ocean-200 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center text-xl shrink-0">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-500">หมู่ที่ผ่านเกณฑ์ (ผ)</p>
-              <p class="text-2xl font-extrabold text-ocean-700" id="kpi-pass-patrols">0 หมู่</p>
-            </div>
-          </div>
+      <!-- Main Workspace -->
+      <main class="max-w-7xl mx-auto px-3 sm:px-5 py-6">
 
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
-              <i class="fa-solid fa-triangle-exclamation"></i>
+        <!-- =================================================================== -->
+        <!-- STUDENT PORTAL VIEW (แสดงเมื่อนักเรียนเข้าสู่ระบบ เช่น 24032)       -->
+        <!-- =================================================================== -->
+        <section id="view-student-portal" class="hidden space-y-6">
+          <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-sea-200 print-container">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-sea-100 no-print">
+              <div class="flex items-center gap-2 text-sea-900 font-extrabold text-base sm:text-lg">
+                <i class="fa-solid fa-award text-ocean-600 text-xl"></i>
+                <span>รายงานผลการเข้าร่วมกิจกรรมเข้าค่ายพักแรม (สำหรับนักเรียน)</span>
+              </div>
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+                <i class="fa-solid fa-print"></i>
+                <span>พิมพ์ใบรายงานผลของฉัน</span>
+              </button>
             </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-500">หมู่ที่ยังไม่ผ่านเกณฑ์ (มผ)</p>
-              <p class="text-2xl font-extrabold text-amber-700" id="kpi-fail-patrols">0 หมู่</p>
-            </div>
-          </div>
 
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-cyan-200 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl shrink-0">
-              <i class="fa-solid fa-chart-line"></i>
+            <!-- Centered Official Header -->
+            <div class="text-center space-y-1 mb-5">
+              <h2 class="text-lg sm:text-xl font-extrabold text-sea-900">
+                แบบรายงานผลการประเมินกิจกรรมเข้าค่ายพักแรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่
+              </h2>
+              <p class="text-sm sm:text-base font-bold text-slate-800">
+                โรงเรียนจอมทอง จังหวัดเชียงใหม่ • ค่ายลูกเสือชั่วคราวบ่อน้ำพุร้อนเทพพนม
+              </p>
             </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-500">คะแนนเฉลี่ยรวมทุกหมู่</p>
-              <p class="text-2xl font-extrabold text-cyan-800" id="kpi-avg-score">0.0 คะแนน</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- Search & Filter Controls -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-sea-200 no-print">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 flex-1">
+            <!-- Student Info Card -->
+            <div id="student-portal-profile" class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-sea-50/80 border border-sea-200 rounded-2xl p-4 mb-5 text-xs sm:text-sm"></div>
+
+            <!-- Student KPI Cards -->
+            <div id="student-portal-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5"></div>
+
+            <!-- Student Detailed Activity Table -->
+            <div class="overflow-x-auto">
+              <table class="doc-table text-xs sm:text-sm">
+                <thead>
+                  <tr>
+                    <th class="w-16">ลำดับ</th>
+                    <th class="text-left">ฐาน / กิจกรรมการประเมิน</th>
+                    <th class="w-28">คะแนนเต็ม</th>
+                    <th class="w-28 bg-ocean-100 text-ocean-900">คะแนนที่ได้</th>
+                    <th class="w-28">เกณฑ์ผ่าน</th>
+                    <th class="w-28">ผลการประเมิน</th>
+                    <th class="min-w-[150px]">ผู้กำกับผู้ประเมิน</th>
+                  </tr>
+                </thead>
+                <tbody id="student-portal-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 text-xs text-slate-600 flex flex-col sm:flex-row justify-between gap-2">
               <div>
-                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-layer-group mr-1 text-ocean-600"></i>กรองระดับชั้น</label>
-                <select id="dash-filter-grade" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
-                  <option value="">ทุกชั้น (ม.1 - ม.3)</option>
-                  <option value="ม.1">ชั้น ม.1</option>
-                  <option value="ม.2">ชั้น ม.2</option>
-                  <option value="ม.3">ชั้น ม.3</option>
-                </select>
+                <strong>เกณฑ์ระดับคุณภาพ:</strong> 80–100 = ดีเยี่ยม | 70–79 = ดี | 50–69 = พอใช้ | 0–49 = ปรับปรุง
+              </div>
+              <div id="student-logistics-note" class="font-bold text-sea-800"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TEACHER VIEW 1: DASHBOARD ภาพรวมคะแนนลูกเสือ (เลขอราบิก)            -->
+        <!-- =================================================================== -->
+        <section id="view-dashboard" class="space-y-6">
+
+          <!-- KPI Stat Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-sea-200 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-sea-100 text-sea-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-users"></i>
               </div>
               <div>
-                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-flag mr-1 text-ocean-600"></i>กรองกอง</label>
-                <select id="dash-filter-troop" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
-                  <option value="">ทุกกอง</option>
+                <p class="text-xs font-semibold text-slate-500">ลูกเสือ-เนตรนารีทั้งหมด</p>
+                <p class="text-2xl font-extrabold text-sea-800" id="kpi-total-students">0 คน</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-ocean-200 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500">หมู่ที่ผ่านเกณฑ์ (ผ)</p>
+                <p class="text-2xl font-extrabold text-ocean-700" id="kpi-pass-patrols">0 หมู่</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500">หมู่ที่ยังไม่ผ่านเกณฑ์ (มผ)</p>
+                <p class="text-2xl font-extrabold text-amber-700" id="kpi-fail-patrols">0 หมู่</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-cyan-200 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500">คะแนนเฉลี่ยรวมทุกหมู่</p>
+                <p class="text-2xl font-extrabold text-cyan-800" id="kpi-avg-score">0.0 คะแนน</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sea-200 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 flex-1">
+                <div>
+                  <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-layer-group mr-1 text-ocean-600"></i>กรองระดับชั้น</label>
+                  <select id="dash-filter-grade" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                    <option value="">ทุกชั้น (ม.1 - ม.3)</option>
+                    <option value="ม.1">ชั้น ม.1</option>
+                    <option value="ม.2">ชั้น ม.2</option>
+                    <option value="ม.3">ชั้น ม.3</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-flag mr-1 text-ocean-600"></i>กรองกอง</label>
+                  <select id="dash-filter-troop" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                    <option value="">ทุกกอง</option>
+                    <option value="1">กอง 1</option>
+                    <option value="2">กอง 2</option>
+                    <option value="3">กอง 3</option>
+                    <option value="4">กอง 4</option>
+                    <option value="5">กอง 5</option>
+                    <option value="6">กอง 6</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-shield-halved mr-1 text-ocean-600"></i>กรองหมู่ที่</label>
+                  <select id="dash-filter-patrol" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                    <option value="">ทุกหมู่</option>
+                    <option value="1">หมู่ที่ 1</option>
+                    <option value="2">หมู่ที่ 2</option>
+                    <option value="3">หมู่ที่ 3</option>
+                    <option value="4">หมู่ที่ 4</option>
+                    <option value="5">หมู่ที่ 5</option>
+                    <option value="6">หมู่ที่ 6</option>
+                    <option value="7">หมู่ที่ 7</option>
+                    <option value="8">หมู่ที่ 8</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-check-double mr-1 text-ocean-600"></i>ผลการประเมิน (ผ/มผ)</label>
+                  <select id="dash-filter-status" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                    <option value="">ทั้งหมด</option>
+                    <option value="ผ่าน">ผ่าน (ผ)</option>
+                    <option value="ไม่ผ่าน">ไม่ผ่าน (มผ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-magnifying-glass mr-1 text-ocean-600"></i>ค้นหาชื่อ / รหัสลูกเสือ</label>
+                  <input type="text" id="dash-search-input" oninput="renderDashboard()" placeholder="พิมพ์ชื่อ หรือรหัส..." class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm focus:outline-none focus:border-sea-500" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="exportDashboardCSV()" class="px-3.5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                  <i class="fa-solid fa-file-csv"></i>
+                  <span>ส่งออก CSV</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                  <i class="fa-solid fa-print"></i>
+                  <span>พิมพ์ตารางสรุป</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Dashboard Summary Table (Arabic Numerals) -->
+          <div id="dashboard-print-area" class="bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-sea-200 print-container">
+            <div class="text-center space-y-1 mb-5">
+              <h2 class="text-lg sm:text-xl font-extrabold text-sea-900">
+                ตารางสรุปคะแนนกิจกรรมการเข้าค่ายพักแรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
+              </h2>
+              <p class="text-base sm:text-lg font-bold text-slate-800">
+                ชั้นมัธยมศึกษาปีที่ 1-3 โรงเรียนจอมทอง จังหวัดเชียงใหม่
+              </p>
+              <p class="text-sm sm:text-base font-semibold text-slate-700">
+                ระหว่างวันที่ 27-29 มกราคม 2570
+              </p>
+              <p class="text-sm sm:text-base font-semibold text-slate-700">
+                ณ ค่ายลูกเสือชั่วคราวบ่อน้ำพุร้อนเทพพนม ในเขตอุทยานแห่งชาติออบหลวง อ.แม่แจ่ม จ.เชียงใหม่
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="doc-table text-sm">
+                <thead>
+                  <tr>
+                    <th rowspan="2" class="w-24">ชั้น</th>
+                    <th rowspan="2" class="w-16">กอง</th>
+                    <th rowspan="2" class="w-20">หมู่ที่</th>
+                    <th colspan="8">วิชา/กิจกรรม (คะแนนเต็ม 100 คะแนน)</th>
+                    <th rowspan="2" class="w-28">ระดับคุณภาพ</th>
+                    <th rowspan="2" class="w-24">ผ/มผ</th>
+                  </tr>
+                  <tr>
+                    <th class="w-24">เดินทางไกล<br><span class="text-xs font-normal">(20)</span></th>
+                    <th class="w-24">ผจญภัย<br><span class="text-xs font-normal">(20)</span></th>
+                    <th class="w-24">ตรวจค่าย 1<br><span class="text-xs font-normal">(10)</span></th>
+                    <th class="w-24">ตรวจค่าย 2<br><span class="text-xs font-normal">(10)</span></th>
+                    <th class="w-24">สูทกรรม<br><span class="text-xs font-normal">(10)</span></th>
+                    <th class="w-24">รอบกองไฟ<br><span class="text-xs font-normal">(20)</span></th>
+                    <th class="w-24">บุกเบิก<br><span class="text-xs font-normal">(10)</span></th>
+                    <th class="w-24 bg-ocean-100 text-ocean-900">รวม<br><span class="text-xs font-normal">(100)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-summary-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-slate-600 gap-2">
+              <div>
+                <strong>เกณฑ์ระดับคุณภาพ:</strong>
+                80–100 = ดีเยี่ยม | 70–79 = ดี | 50–69 = พอใช้ | 0–49 = ปรับปรุง &nbsp;•&nbsp;
+                <strong>เกณฑ์การตัดสิน:</strong> คะแนนรวมตั้งแต่ 50 คะแนนขึ้นไป = <span class="text-emerald-700 font-bold">ผ่าน</span>, ต่ำกว่า 50 คะแนน = <span class="text-rose-700 font-bold">ไม่ผ่าน</span>
+              </div>
+              <div class="text-right font-medium">
+                *คำนวณจากคะแนนเฉลี่ยของสมาชิกในแต่ละหมู่ (ปัดทศนิยมเป็นจำนวนเต็ม)
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Table: Individual Student Breakdown -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-extrabold text-sea-900 flex items-center gap-2">
+                <i class="fa-solid fa-user-check text-ocean-600"></i>
+                <span>ตารางตรวจสอบคะแนนรายบุคคล (กรองตามเงื่อนไขด้านบน)</span>
+              </h3>
+              <span class="text-xs text-slate-500" id="individual-count-label">แสดงทั้งหมด 0 คน</span>
+            </div>
+            <div class="overflow-x-auto max-h-96">
+              <table class="doc-table text-xs sm:text-sm">
+                <thead class="sticky top-0 z-10">
+                  <tr>
+                    <th>เลขที่</th>
+                    <th>รหัสประจำตัว</th>
+                    <th>ชื่อ - สกุล</th>
+                    <th>ชั้น/ห้อง</th>
+                    <th>กอง</th>
+                    <th>หมู่</th>
+                    <th>สถานะเข้าค่าย</th>
+                    <th>เดินทางไกล (20)</th>
+                    <th>ผจญภัย (20)</th>
+                    <th>ตรวจค่าย 1 (10)</th>
+                    <th>ตรวจค่าย 2 (10)</th>
+                    <th>สูทกรรม (10)</th>
+                    <th>รอบกองไฟ (20)</th>
+                    <th>บุกเบิก (10)</th>
+                    <th>รวม (100)</th>
+                    <th>ผล (ผ/มผ)</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-individual-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TEACHER VIEW 2: RECORDING WORKSPACE                                 -->
+        <!-- =================================================================== -->
+        <section id="view-record" class="hidden">
+          <!-- Step 1-3: Target Group Filter Bar -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sea-200 mb-5 no-print">
+            <div class="flex items-center gap-2 text-sea-800 font-extrabold text-sm sm:text-base mb-3">
+              <span class="w-7 h-7 rounded-lg bg-sea-600 text-white flex items-center justify-center text-xs">1-3</span>
+              <span>เลือกกลุ่มเป้าหมายลูกเสือ-เนตรนารี ก่อนทำการบันทึกคะแนน</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">1. เลือกระดับชั้น (ม.1, 2, 3)</label>
+                <select id="rec-filter-grade" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
+                  <option value="ม.1">ชั้นมัธยมศึกษาปีที่ 1 (ม.1)</option>
+                  <option value="ม.2">ชั้นมัธยมศึกษาปีที่ 2 (ม.2)</option>
+                  <option value="ม.3">ชั้นมัธยมศึกษาปีที่ 3 (ม.3)</option>
+                  <option value="ALL">แสดงทุกชั้น (ทั้งหมด)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">2. เลือกกอง</label>
+                <select id="rec-filter-troop" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
                   <option value="1">กอง 1</option>
                   <option value="2">กอง 2</option>
                   <option value="3">กอง 3</option>
                   <option value="4">กอง 4</option>
                   <option value="5">กอง 5</option>
+                  <option value="6">กอง 6</option>
+                  <option value="ALL">ทุกกอง</option>
                 </select>
               </div>
-              <div>
-                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-shield-halved mr-1 text-ocean-600"></i>กรองหมู่ที่</label>
-                <select id="dash-filter-patrol" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
-                  <option value="">ทุกหมู่</option>
-                  <option value="1">หมู่ที่ 1</option>
-                  <option value="2">หมู่ที่ 2</option>
-                  <option value="3">หมู่ที่ 3</option>
-                  <option value="4">หมู่ที่ 4</option>
-                  <option value="5">หมู่ที่ 5</option>
-                  <option value="6">หมู่ที่ 6</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-check-double mr-1 text-ocean-600"></i>ผลการประเมิน (ผ/มผ)</label>
-                <select id="dash-filter-status" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
-                  <option value="">ทั้งหมด</option>
-                  <option value="ผ่าน">ผ่าน (ผ)</option>
-                  <option value="ไม่ผ่าน">ไม่ผ่าน (มผ)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-magnifying-glass mr-1 text-ocean-600"></i>ค้นหาชื่อ / รหัสลูกเสือ</label>
-                <input type="text" id="dash-search-input" oninput="renderDashboard()" placeholder="พิมพ์ชื่อ หรือรหัส..." class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm focus:outline-none focus:border-sea-500" />
-              </div>
-            </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="exportDashboardCSV()" class="px-3.5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
-                <i class="fa-solid fa-file-csv"></i>
-                <span>ส่งออก CSV</span>
-              </button>
-              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
-                <i class="fa-solid fa-print"></i>
-                <span>พิมพ์ตารางสรุป</span>
-              </button>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">3. เลือกหมู่</label>
+                <select id="rec-filter-patrol" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
+                  <option value="1">หมู่ 1</option>
+                  <option value="2">หมู่ 2</option>
+                  <option value="3">หมู่ 3</option>
+                  <option value="4">หมู่ 4</option>
+                  <option value="5">หมู่ 5</option>
+                  <option value="6">หมู่ 6</option>
+                  <option value="7">หมู่ 7</option>
+                  <option value="8">หมู่ 8</option>
+                  <option value="ALL">ทุกหมู่</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">ค้นหาในรายการ</label>
+                <input type="text" id="rec-search-input" oninput="renderActivityWorkspace()" placeholder="ชื่อ-สกุล / รหัส..." class="w-full rounded-xl border border-sea-200 bg-white px-3 py-2 text-sm focus:border-ocean-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">ชื่อผู้กำกับผู้ประเมิน (กรอกอัตโนมัติทุกแถว)</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="global-supervisor-input" placeholder="ระบุชื่อ-สกุล ผกก." class="w-full rounded-xl border border-ocean-300 bg-ocean-50/50 px-3 py-2 text-sm font-medium focus:border-ocean-600 focus:outline-none" />
+                  <button onclick="applyGlobalSupervisor()" title="คัดลอกชื่อผู้กำกับลงทุกแถว" class="px-3 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                    ใช้ทุกแถว
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Official Dashboard Summary Table (Arabic Numerals) -->
-        <div id="dashboard-print-area" class="bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-sea-200 print-container">
-          <!-- Centered Official Document Header -->
-          <div class="text-center space-y-1 mb-5">
-            <h2 class="text-lg sm:text-xl font-extrabold text-sea-900">
-              ตารางสรุปคะแนนกิจกรรมการเข้าค่ายพักแรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
+          <!-- Split Layout: Left Activity Menu + Right Recording Form -->
+          <div class="flex flex-col lg:flex-row gap-5 items-start">
+
+            <!-- Left Sidebar Menu (Step 4) -->
+            <aside class="w-full lg:w-72 shrink-0 bg-white rounded-2xl shadow-sm border border-sea-200 p-3 no-print">
+              <div class="flex items-center gap-2 px-3 py-2 border-b border-sea-100 mb-2">
+                <span class="w-6 h-6 rounded-md bg-ocean-600 text-white flex items-center justify-center text-xs font-bold">4</span>
+                <span class="font-extrabold text-sea-900 text-sm">เมนู กิจกรรมเข้าค่าย</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5" id="activity-menu-list">
+                <button onclick="selectActivityMenu('roster')" data-menu="roster" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-id-card-clip w-5 text-center"></i>
+                  <span>ข้อมูลลูกเสือ-เนตรนารี</span>
+                </button>
+                <button onclick="selectActivityMenu('register')" data-menu="register" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-clipboard-user w-5 text-center"></i>
+                  <span>ลงทะเบียนเข้าค่าย</span>
+                </button>
+                <button onclick="selectActivityMenu('hiking')" data-menu="hiking" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-person-hiking w-5 text-center"></i>
+                  <span>เดินทางไกล (20)</span>
+                </button>
+                <button onclick="selectActivityMenu('camp1')" data-menu="camp1" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-tents w-5 text-center"></i>
+                  <span>ชาวค่าย 1 (10)</span>
+                </button>
+                <button onclick="selectActivityMenu('cooking')" data-menu="cooking" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-fire-burner w-5 text-center"></i>
+                  <span>สูทกรรม (10)</span>
+                </button>
+                <button onclick="selectActivityMenu('camp2')" data-menu="camp2" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-campground w-5 text-center"></i>
+                  <span>ชาวค่าย 2 (10)</span>
+                </button>
+                <button onclick="selectActivityMenu('campfire')" data-menu="campfire" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-fire w-5 text-center"></i>
+                  <span>รอบกองไฟ (20)</span>
+                </button>
+                <button onclick="selectActivityMenu('adventure')" data-menu="adventure" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-mountain-sun w-5 text-center"></i>
+                  <span>ผจญภัย (20)</span>
+                </button>
+                <button onclick="selectActivityMenu('pioneering')" data-menu="pioneering" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-compass-drafting w-5 text-center"></i>
+                  <span>บุกเบิก (10)</span>
+                </button>
+                <button onclick="selectActivityMenu('logistics')" data-menu="logistics" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                  <i class="fa-solid fa-boxes-packing w-5 text-center"></i>
+                  <span>รับส่ง-สิ่งของ</span>
+                </button>
+              </div>
+            </aside>
+
+            <!-- Right Panel: Active Form Container -->
+            <div class="flex-1 w-full bg-white rounded-2xl shadow-md border border-sea-200 p-4 sm:p-6 print-container" id="activity-form-panel">
+              <!-- Action Toolbar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-sea-100 no-print">
+                <div class="flex items-center gap-2">
+                  <span id="active-group-badge" class="px-3 py-1 rounded-full bg-sea-100 text-sea-800 text-xs font-extrabold">
+                    กำลังแสดง: ม.1 • กอง 1 • หมู่ 1
+                  </span>
+                  <span id="active-student-count" class="text-xs text-slate-500 font-medium"></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="fillMaxScoresForCurrent()" id="btn-fill-max" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>ให้คะแนนเต็มทั้งหมด</span>
+                  </button>
+                  <button onclick="exportCurrentFormCSV()" class="px-3 py-1.5 rounded-xl bg-ocean-100 hover:bg-ocean-200 text-ocean-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-file-csv"></i>
+                    <span>ส่งออก CSV</span>
+                  </button>
+                  <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>พิมพ์แนวนอน</span>
+                  </button>
+                  <button onclick="saveAllData(true)" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-sea-600 to-ocean-600 hover:from-sea-700 hover:to-ocean-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>บันทึกข้อมูล</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dynamic Official Form Content -->
+              <div id="dynamic-form-content"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TEACHER VIEW 3: PRINT REPORT & EXPORT CENTER                        -->
+        <!-- =================================================================== -->
+        <section id="view-report" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200 no-print">
+            <h2 class="text-lg font-extrabold text-sea-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-file-export text-ocean-600"></i>
+              <span>ศูนย์พิมพ์รายงานราชการ (A4 แนวนอน) และส่งออกไฟล์ (Google Drive / PDF / CSV)</span>
             </h2>
-            <p class="text-base sm:text-lg font-bold text-slate-800">
-              ชั้นมัธยมศึกษาปีที่ 1-3 โรงเรียนจอมทอง จังหวัดเชียงใหม่
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">
+              เลือกแบบฟอร์มที่ต้องการตรวจสอบความถูกต้อง ก่อนสั่งพิมพ์เป็นเอกสาร PDF หรือบันทึกสำรองข้อมูลลง Google Drive
             </p>
-            <p class="text-sm sm:text-base font-semibold text-slate-700">
-              ระหว่างวันที่ 27-29 มกราคม 2570
-            </p>
-            <p class="text-sm sm:text-base font-semibold text-slate-700">
-              ณ ค่ายลูกเสือชั่วคราวน้ำพุร้อนเทพพนม อำเภอแม่แจ่ม จังหวัดเชียงใหม่
-            </p>
-          </div>
 
-          <div class="overflow-x-auto">
-            <table class="doc-table text-sm">
-              <thead>
-                <tr>
-                  <th rowspan="2" class="w-24">ชั้น</th>
-                  <th rowspan="2" class="w-16">กอง</th>
-                  <th rowspan="2" class="w-20">หมู่ที่</th>
-                  <th colspan="8">วิชา/กิจกรรม (คะแนนเต็ม 100 คะแนน)</th>
-                  <th rowspan="2" class="w-28">ระดับคุณภาพ</th>
-                  <th rowspan="2" class="w-24">ผ/มผ</th>
-                </tr>
-                <tr>
-                  <th class="w-24">เดินทางไกล<br><span class="text-xs font-normal">(20)</span></th>
-                  <th class="w-24">ผจญภัย<br><span class="text-xs font-normal">(20)</span></th>
-                  <th class="w-24">ตรวจค่าย 1<br><span class="text-xs font-normal">(10)</span></th>
-                  <th class="w-24">ตรวจค่าย 2<br><span class="text-xs font-normal">(10)</span></th>
-                  <th class="w-24">สูทกรรม<br><span class="text-xs font-normal">(10)</span></th>
-                  <th class="w-24">รอบกองไฟ<br><span class="text-xs font-normal">(20)</span></th>
-                  <th class="w-24">บุกเบิก<br><span class="text-xs font-normal">(10)</span></th>
-                  <th class="w-24 bg-ocean-100 text-ocean-900">รวม<br><span class="text-xs font-normal">(100)</span></th>
-                </tr>
-              </thead>
-              <tbody id="dashboard-summary-tbody">
-                <!-- Populated dynamically with Arabic numerals -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Legend & Signature Footer for Dashboard Print -->
-          <div class="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-slate-600 gap-2">
-            <div>
-              <strong>เกณฑ์ระดับคุณภาพ:</strong>
-              80–100 = ดีเยี่ยม | 70–79 = ดี | 50–69 = พอใช้ | 0–49 = ปรับปรุง &nbsp;•&nbsp;
-              <strong>เกณฑ์การตัดสิน:</strong> คะแนนรวมตั้งแต่ 50 คะแนนขึ้นไป = <span class="text-emerald-700 font-bold">ผ่าน</span>, ต่ำกว่า 50 คะแนน = <span class="text-rose-700 font-bold">ไม่ผ่าน</span>
-            </div>
-            <div class="text-right font-medium">
-              *คำนวณจากคะแนนเฉลี่ยของสมาชิกในแต่ละหมู่ (ปัดทศนิยมเป็นจำนวนเต็ม)
-            </div>
-          </div>
-        </div>
-
-        <!-- Secondary Table: Individual Student Breakdown when searching or inspecting -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200 no-print">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <h3 class="text-base font-extrabold text-sea-900 flex items-center gap-2">
-              <i class="fa-solid fa-user-check text-ocean-600"></i>
-              <span>ตารางตรวจสอบคะแนนรายบุคคล (กรองตามเงื่อนไขด้านบน)</span>
-            </h3>
-            <span class="text-xs text-slate-500" id="individual-count-label">แสดงทั้งหมด 0 คน</span>
-          </div>
-          <div class="overflow-x-auto max-h-96">
-            <table class="doc-table text-xs sm:text-sm">
-              <thead class="sticky top-0 z-10">
-                <tr>
-                  <th>เลขที่</th>
-                  <th>รหัสประจำตัว</th>
-                  <th>ชื่อ - สกุล</th>
-                  <th>ชั้น/ห้อง</th>
-                  <th>กอง</th>
-                  <th>หมู่</th>
-                  <th>สถานะเข้าค่าย</th>
-                  <th>เดินทางไกล (20)</th>
-                  <th>ผจญภัย (20)</th>
-                  <th>ตรวจค่าย 1 (10)</th>
-                  <th>ตรวจค่าย 2 (10)</th>
-                  <th>สูทกรรม (10)</th>
-                  <th>รอบกองไฟ (20)</th>
-                  <th>บุกเบิก (10)</th>
-                  <th>รวม (100)</th>
-                  <th>ผล (ผ/มผ)</th>
-                </tr>
-              </thead>
-              <tbody id="dashboard-individual-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- VIEW 2: RECORDING WORKSPACE (หน้าบันทึกกิจกรรมด้านซ้าย)                  -->
-      <!-- ===================================================================== -->
-      <section id="view-record" class="hidden">
-        <!-- Step 1-3: Target Group Filter Bar -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sea-200 mb-5 no-print">
-          <div class="flex items-center gap-2 text-sea-800 font-extrabold text-sm sm:text-base mb-3">
-            <span class="w-7 h-7 rounded-lg bg-sea-600 text-white flex items-center justify-center text-xs">1-3</span>
-            <span>เลือกกลุ่มเป้าหมายลูกเสือ-เนตรนารี ก่อนทำการบันทึกคะแนน</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">1. เลือกระดับชั้น (ม.1, 2, 3)</label>
-              <select id="rec-filter-grade" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
-                <option value="ม.1">ชั้นมัธยมศึกษาปีที่ 1 (ม.1)</option>
-                <option value="ม.2">ชั้นมัธยมศึกษาปีที่ 2 (ม.2)</option>
-                <option value="ม.3">ชั้นมัธยมศึกษาปีที่ 3 (ม.3)</option>
-                <option value="ALL">แสดงทุกชั้น (ทั้งหมด)</option>
-              </select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">เลือกแบบฟอร์มรายงาน</label>
+                <select id="rep-type-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-bold text-sea-900">
+                  <option value="dashboard">ตารางสรุปคะแนนรวม 100 คะแนน (Dashboard)</option>
+                  <option value="register">แบบลงทะเบียนเข้าค่ายพักแรม</option>
+                  <option value="hiking">แบบบันทึกผลกิจกรรมการเดินทางไกล (20 คะแนน)</option>
+                  <option value="camp1">แบบบันทึกกิจกรรมชาวค่าย (ครั้งที่ 1 - 10 คะแนน)</option>
+                  <option value="cooking">แบบประเมินวิชาลูกเสือสูทกรรม (10 คะแนน)</option>
+                  <option value="camp2">แบบบันทึกกิจกรรมชาวค่าย (ครั้งที่ 2 - 10 คะแนน)</option>
+                  <option value="campfire">แบบบันทึกกิจกรรมรอบกองไฟ (20 คะแนน)</option>
+                  <option value="adventure">แบบบันทึกผลกิจกรรมฐานผจญภัย (20 คะแนน)</option>
+                  <option value="pioneering">แบบบันทึกผลกิจกรรมฐานบุกเบิก (10 คะแนน)</option>
+                  <option value="logistics">แบบบันทึกผลรับส่ง-สิ่งของ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">ระดับชั้น</label>
+                <select id="rep-grade-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
+                  <option value="ALL">ทุกชั้น (ม.1 - ม.3)</option>
+                  <option value="ม.1">ม.1</option>
+                  <option value="ม.2">ม.2</option>
+                  <option value="ม.3">ม.3</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">กอง</label>
+                <select id="rep-troop-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
+                  <option value="ALL">ทุกกอง</option>
+                  <option value="1">กอง 1</option>
+                  <option value="2">กอง 2</option>
+                  <option value="3">กอง 3</option>
+                  <option value="4">กอง 4</option>
+                  <option value="5">กอง 5</option>
+                  <option value="6">กอง 6</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1">หมู่</label>
+                <select id="rep-patrol-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
+                  <option value="ALL">ทุกหมู่</option>
+                  <option value="1">หมู่ 1</option>
+                  <option value="2">หมู่ 2</option>
+                  <option value="3">หมู่ 3</option>
+                  <option value="4">หมู่ 4</option>
+                  <option value="5">หมู่ 5</option>
+                  <option value="6">หมู่ 6</option>
+                  <option value="7">หมู่ 7</option>
+                  <option value="8">หมู่ 8</option>
+                </select>
+              </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">2. เลือกกอง</label>
-              <select id="rec-filter-troop" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
-                <option value="1">กอง 1</option>
-                <option value="2">กอง 2</option>
-                <option value="ALL">ทุกกอง</option>
-              </select>
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+                <i class="fa-solid fa-print"></i>
+                <span>พิมพ์รายงาน / บันทึกเป็น PDF (แนวนอน)</span>
+              </button>
+              <button onclick="exportReportToGoogleDrive()" class="px-4 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+                <i class="fa-brands fa-google-drive"></i>
+                <span>บันทึก PDF ลง Google Drive</span>
+              </button>
+              <button onclick="exportFullSystemCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+                <i class="fa-solid fa-file-excel"></i>
+                <span>ส่งออกข้อมูลทั้งหมดเป็น CSV (Excel)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Preview Box -->
+          <div id="report-preview-container" class="bg-white rounded-2xl p-6 shadow-md border border-sea-200 print-container overflow-x-auto"></div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TEACHER VIEW 4: STUDENT ROSTER MANAGEMENT + BULK CSV IMPORT         -->
+        <!-- =================================================================== -->
+        <section id="view-students" class="hidden space-y-5 no-print">
+
+          <!-- Bulk CSV Import Card -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-ocean-300">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-sea-100">
+              <div>
+                <h2 class="text-lg font-extrabold text-sea-900 flex items-center gap-2">
+                  <i class="fa-solid fa-file-csv text-ocean-600 text-xl"></i>
+                  <span>นำเข้ารายชื่อลูกเสือ-เนตรนารี ม.1-3 แบบกลุ่ม (อัปโหลดไฟล์ CSV ทีละหลายร้อยคน)</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  รองรับไฟล์ <code class="bg-sea-50 px-1.5 py-0.5 rounded text-sea-800 font-bold">.csv</code> ที่บันทึกจาก Microsoft Excel หรือ Google Sheets (อ่านภาษาไทยอัตโนมัติทั้ง UTF-8 และ Windows-874 และสร้างรหัส Login ให้นักเรียนทุกคนอัตโนมัติ)
+                </p>
+              </div>
+              <button onclick="downloadStudentCsvTemplate()" class="px-4 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm shrink-0 cursor-pointer">
+                <i class="fa-solid fa-download"></i>
+                <span>ดาวน์โหลดไฟล์ต้นแบบ CSV</span>
+              </button>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">3. เลือกหมู่</label>
-              <select id="rec-filter-patrol" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
-                <option value="1">หมู่ 1</option>
-                <option value="2">หมู่ 2</option>
-                <option value="3">หมู่ 3</option>
-                <option value="4">หมู่ 4</option>
-                <option value="5">หมู่ 5</option>
-                <option value="ALL">ทุกหมู่</option>
-              </select>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 items-stretch">
+              <!-- Drag & Drop / File Picker -->
+              <div
+                id="csv-dropzone"
+                onclick="document.getElementById('csv-student-upload').click()"
+                ondragover="handleCsvDragOver(event)"
+                ondragleave="handleCsvDragLeave(event)"
+                ondrop="handleCsvDrop(event)"
+                class="lg:col-span-2 border-2 border-dashed border-sea-400 hover:border-ocean-600 bg-sea-50/60 hover:bg-ocean-50/70 rounded-2xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition"
+              >
+                <input type="file" id="csv-student-upload" accept=".csv,text/csv" onchange="handleCsvFileSelect(event)" class="hidden" />
+                <div class="w-12 h-12 rounded-full bg-white text-ocean-600 shadow-sm flex items-center justify-center text-xl mb-2">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="text-sm sm:text-base font-extrabold text-sea-900">
+                  คลิกเพื่อเลือกไฟล์ CSV หรือลากไฟล์มาวางในช่องนี้
+                </p>
+                <p class="text-xs text-slate-600 mt-1">
+                  ลำดับคอลัมน์: <span class="font-bold text-sea-800">เลขที่, รหัสประจำตัว, ชื่อ - สกุล, ชั้น, ห้อง, หมู่, กอง, ผกก.</span>
+                </p>
+              </div>
+
+              <!-- Import Options & Format Guide -->
+              <div class="bg-sea-50/70 rounded-2xl p-4 border border-sea-200 flex flex-col justify-between space-y-3">
+                <div>
+                  <label class="block text-xs font-extrabold text-sea-900 mb-1.5">
+                    <i class="fa-solid fa-sliders mr-1 text-ocean-600"></i>รูปแบบการนำเข้าข้อมูล
+                  </label>
+                  <select id="csv-import-mode" class="w-full rounded-xl border border-sea-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-sea-900 focus:outline-none focus:border-ocean-600">
+                    <option value="upsert">เพิ่มใหม่ + อัปเดตรายชื่อที่รหัสซ้ำ (เก็บคะแนนเดิมไว้)</option>
+                    <option value="replace">ล้างรายชื่อเดิมทั้งหมด แล้วแทนที่ด้วยไฟล์ใหม่</option>
+                  </select>
+                </div>
+                <div class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-sea-100 leading-relaxed">
+                  <strong class="text-sea-800">สิทธิ์เข้าสู่ระบบของนักเรียน:</strong> นักเรียนทุกคนที่นำเข้าสามารถใช้ <strong>รหัสประจำตัว</strong> เป็นทั้ง Username และ Password เพื่อดูผลคะแนนของตนเองได้ทันที
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">ค้นหาในรายการ</label>
-              <input type="text" id="rec-search-input" oninput="renderActivityWorkspace()" placeholder="ชื่อ-สกุล / รหัส..." class="w-full rounded-xl border border-sea-200 bg-white px-3 py-2 text-sm focus:border-ocean-500 focus:outline-none" />
-            </div>
+            <!-- CSV Preview & Confirmation Panel -->
+            <div id="csv-preview-box" class="hidden mt-5 bg-ocean-50/60 border-2 border-ocean-400 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-extrabold text-sea-900 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-ocean-600"></i>
+                    <span id="csv-preview-title">ตรวจสอบข้อมูลก่อนนำเข้า (พบ 0 รายการ)</span>
+                  </h3>
+                  <p class="text-xs text-slate-700 mt-0.5" id="csv-preview-summary"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="cancelCsvImport()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold cursor-pointer">
+                    ยกเลิก
+                  </button>
+                  <button onclick="confirmCsvImport()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-ocean-600 to-sea-600 hover:from-ocean-700 hover:to-sea-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow cursor-pointer">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>ยืนยันนำเข้าข้อมูลทั้งหมด</span>
+                  </button>
+                </div>
+              </div>
 
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">ชื่อผู้กำกับผู้ประเมิน (กรอกอัตโนมัติทุกแถว)</label>
-              <div class="flex gap-1.5">
-                <input type="text" id="global-supervisor-input" placeholder="ระบุชื่อ-สกุล ผกก." class="w-full rounded-xl border border-ocean-300 bg-ocean-50/50 px-3 py-2 text-sm font-medium focus:border-ocean-600 focus:outline-none" />
-                <button onclick="applyGlobalSupervisor()" title="คัดลอกชื่อผู้กำกับลงทุกแถว" class="px-3 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shrink-0 cursor-pointer">
-                  ใช้ทุกแถว
-                </button>
+              <div class="overflow-x-auto max-h-64 bg-white rounded-xl border border-sea-200">
+                <table class="doc-table text-xs sm:text-sm">
+                  <thead class="sticky top-0">
+                    <tr>
+                      <th>ลำดับ</th>
+                      <th>เลขที่</th>
+                      <th>รหัสประจำตัว</th>
+                      <th>ชื่อ - สกุล</th>
+                      <th>ชั้น</th>
+                      <th>ห้อง</th>
+                      <th>หมู่</th>
+                      <th>กอง</th>
+                      <th>ผกก.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="csv-preview-tbody"></tbody>
+                </table>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Split Layout: Left Activity Menu + Right Recording Form -->
-        <div class="flex flex-col lg:flex-row gap-5 items-start">
-
-          <!-- Left Sidebar Menu (Step 4) -->
-          <aside class="w-full lg:w-72 shrink-0 bg-white rounded-2xl shadow-sm border border-sea-200 p-3 no-print">
-            <div class="flex items-center gap-2 px-3 py-2 border-b border-sea-100 mb-2">
-              <span class="w-6 h-6 rounded-md bg-ocean-600 text-white flex items-center justify-center text-xs font-bold">4</span>
-              <span class="font-extrabold text-sea-900 text-sm">เมนู กิจกรรมเข้าค่าย</span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5" id="activity-menu-list">
-              <button onclick="selectActivityMenu('roster')" data-menu="roster" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-id-card-clip w-5 text-center"></i>
-                <span>ข้อมูลลูกเสือ-เนตรนารี</span>
-              </button>
-              <button onclick="selectActivityMenu('register')" data-menu="register" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-clipboard-user w-5 text-center"></i>
-                <span>ลงทะเบียนเข้าค่าย</span>
-              </button>
-              <button onclick="selectActivityMenu('hiking')" data-menu="hiking" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-person-hiking w-5 text-center"></i>
-                <span>เดินทางไกล (20)</span>
-              </button>
-              <button onclick="selectActivityMenu('camp1')" data-menu="camp1" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-tents w-5 text-center"></i>
-                <span>ชาวค่าย 1 (10)</span>
-              </button>
-              <button onclick="selectActivityMenu('cooking')" data-menu="cooking" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-fire-burner w-5 text-center"></i>
-                <span>สูทกรรม (10)</span>
-              </button>
-              <button onclick="selectActivityMenu('camp2')" data-menu="camp2" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-campground w-5 text-center"></i>
-                <span>ชาวค่าย 2 (10)</span>
-              </button>
-              <button onclick="selectActivityMenu('campfire')" data-menu="campfire" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-fire w-5 text-center"></i>
-                <span>รอบกองไฟ (20)</span>
-              </button>
-              <button onclick="selectActivityMenu('adventure')" data-menu="adventure" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-mountain-sun w-5 text-center"></i>
-                <span>ผจญภัย (20)</span>
-              </button>
-              <button onclick="selectActivityMenu('pioneering')" data-menu="pioneering" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-compass-drafting w-5 text-center"></i>
-                <span>บุกเบิก (10)</span>
-              </button>
-              <button onclick="selectActivityMenu('logistics')" data-menu="logistics" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
-                <i class="fa-solid fa-boxes-packing w-5 text-center"></i>
-                <span>รับส่ง-สิ่งของ</span>
-              </button>
-            </div>
-          </aside>
-
-          <!-- Right Panel: Active Form Container -->
-          <div class="flex-1 w-full bg-white rounded-2xl shadow-md border border-sea-200 p-4 sm:p-6 print-container" id="activity-form-panel">
-            <!-- Action Toolbar -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-sea-100 no-print">
-              <div class="flex items-center gap-2">
-                <span id="active-group-badge" class="px-3 py-1 rounded-full bg-sea-100 text-sea-800 text-xs font-extrabold">
-                  กำลังแสดง: ม.1 • กอง 1 • หมู่ 1
-                </span>
-                <span id="active-student-count" class="text-xs text-slate-500 font-medium"></span>
+          <!-- Existing Roster Management Card -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-extrabold text-sea-900 flex items-center gap-2">
+                  <i class="fa-solid fa-users-gear text-ocean-600"></i>
+                  <span>ฐานข้อมูลรายชื่อลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ (<span id="roster-total-badge">0 คน</span>)</span>
+                </h2>
+                <p class="text-xs text-slate-500">เพิ่มรายบุคคล ค้นหา กรองระดับชั้น หรือลบข้อมูลที่ไม่ต้องการ</p>
               </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <button onclick="fillMaxScoresForCurrent()" id="btn-fill-max" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                  <i class="fa-solid fa-wand-magic-sparkles"></i>
-                  <span>ให้คะแนนเต็มทั้งหมด</span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportRosterOnlyCSV()" class="px-3.5 py-2 rounded-xl bg-sea-100 hover:bg-sea-200 text-sea-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-file-export"></i>
+                  <span>ส่งออกรายชื่อ CSV</span>
                 </button>
-                <button onclick="exportCurrentFormCSV()" class="px-3 py-1.5 rounded-xl bg-ocean-100 hover:bg-ocean-200 text-ocean-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                  <i class="fa-solid fa-file-csv"></i>
-                  <span>ส่งออก CSV</span>
+                <button onclick="resetSampleData()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  <span>โหลดข้อมูลตัวอย่างใหม่</span>
                 </button>
-                <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                  <i class="fa-solid fa-print"></i>
-                  <span>พิมพ์แนวนอน</span>
-                </button>
-                <button onclick="saveAllData(true)" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-sea-600 to-ocean-600 hover:from-sea-700 hover:to-ocean-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
-                  <i class="fa-solid fa-floppy-disk"></i>
-                  <span>บันทึกข้อมูล</span>
+                <button onclick="clearAllStudents()" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>ล้างรายชื่อทั้งหมด</span>
                 </button>
               </div>
             </div>
 
-            <!-- Dynamic Official Form Content -->
-            <div id="dynamic-form-content"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- VIEW 3: PRINT REPORT & EXPORT CENTER (หน้าพิมพ์รายงาน/ส่งออก)            -->
-      <!-- ===================================================================== -->
-      <section id="view-report" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200 no-print">
-          <h2 class="text-lg font-extrabold text-sea-900 mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-file-export text-ocean-600"></i>
-            <span>ศูนย์พิมพ์รายงานราชการ (A4 แนวนอน) และส่งออกไฟล์ (Google Drive / PDF / CSV)</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mb-4">
-            เลือกแบบฟอร์มที่ต้องการตรวจสอบความถูกต้อง ก่อนสั่งพิมพ์เป็นเอกสาร PDF หรือบันทึกสำรองข้อมูลลง Google Drive
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">เลือกแบบฟอร์มรายงาน</label>
-              <select id="rep-type-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-bold text-sea-900">
-                <option value="dashboard">ตารางสรุปคะแนนรวม 100 คะแนน (Dashboard)</option>
-                <option value="register">แบบลงทะเบียนเข้าค่ายพักแรม</option>
-                <option value="hiking">แบบบันทึกผลกิจกรรมการเดินทางไกล (20 คะแนน)</option>
-                <option value="camp1">แบบบันทึกกิจกรรมชาวค่าย (ครั้งที่ 1 - 10 คะแนน)</option>
-                <option value="cooking">แบบประเมินวิชาลูกเสือสูทกรรม (10 คะแนน)</option>
-                <option value="camp2">แบบบันทึกกิจกรรมชาวค่าย (ครั้งที่ 2 - 10 คะแนน)</option>
-                <option value="campfire">แบบบันทึกกิจกรรมรอบกองไฟ (20 คะแนน)</option>
-                <option value="adventure">แบบบันทึกผลกิจกรรมฐานผจญภัย (20 คะแนน)</option>
-                <option value="pioneering">แบบบันทึกผลกิจกรรมฐานบุกเบิก (10 คะแนน)</option>
-                <option value="logistics">แบบบันทึกผลรับส่ง-สิ่งของ</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">ระดับชั้น</label>
-              <select id="rep-grade-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
-                <option value="ALL">ทุกชั้น (ม.1 - ม.3)</option>
+            <!-- Add New Single Student Form -->
+            <form onsubmit="addNewStudent(event)" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 bg-sea-50/70 p-3.5 rounded-xl border border-sea-200 mb-4">
+              <input type="number" id="new-stu-no" placeholder="เลขที่" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+              <input type="text" id="new-stu-id" placeholder="รหัสประจำตัว" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+              <input type="text" id="new-stu-name" placeholder="ชื่อ - สกุล" required class="col-span-2 rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+              <select id="new-stu-grade" class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white">
                 <option value="ม.1">ม.1</option>
                 <option value="ม.2">ม.2</option>
                 <option value="ม.3">ม.3</option>
               </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">กอง</label>
-              <select id="rep-troop-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
-                <option value="ALL">ทุกกอง</option>
-                <option value="1">กอง 1</option>
-                <option value="2">กอง 2</option>
+              <input type="text" id="new-stu-room" placeholder="ห้อง (เช่น 1)" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+              <div class="flex gap-1.5">
+                <input type="number" id="new-stu-patrol" placeholder="หมู่" min="1" max="20" required class="w-1/2 rounded-lg border border-sea-200 px-2 py-1.5 text-sm bg-white" />
+                <input type="number" id="new-stu-troop" placeholder="กอง" min="1" max="20" required class="w-1/2 rounded-lg border border-sea-200 px-2 py-1.5 text-sm bg-white" />
+              </div>
+              <div class="flex gap-1.5">
+                <input type="text" id="new-stu-leader" placeholder="ชื่อ ผกก." required class="w-full rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                  + เพิ่ม
+                </button>
+              </div>
+            </form>
+
+            <!-- Filter Bar for Large Roster -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-3">
+              <select id="manage-filter-grade" onchange="renderManageStudents()" class="rounded-xl border border-sea-200 bg-sea-50/40 px-3 py-2 text-xs sm:text-sm font-bold text-sea-900">
+                <option value="">กรองทุกชั้น (ม.1 - ม.3)</option>
+                <option value="ม.1">เฉพาะชั้น ม.1</option>
+                <option value="ม.2">เฉพาะชั้น ม.2</option>
+                <option value="ม.3">เฉพาะชั้น ม.3</option>
               </select>
+              <input type="text" id="manage-filter-troop" oninput="renderManageStudents()" placeholder="กรองเลขกอง (เช่น 1)..." class="rounded-xl border border-sea-200 px-3 py-2 text-xs sm:text-sm" />
+              <input type="text" id="manage-filter-patrol" oninput="renderManageStudents()" placeholder="กรองเลขหมู่ (เช่น 1)..." class="rounded-xl border border-sea-200 px-3 py-2 text-xs sm:text-sm" />
+              <input type="text" id="manage-search-input" oninput="renderManageStudents()" placeholder="ค้นหาชื่อ-สกุล / รหัสนักเรียน..." class="rounded-xl border border-sea-200 px-3 py-2 text-xs sm:text-sm" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-sea-800 mb-1">หมู่</label>
-              <select id="rep-patrol-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
-                <option value="ALL">ทุกหมู่</option>
-                <option value="1">หมู่ 1</option>
-                <option value="2">หมู่ 2</option>
-                <option value="3">หมู่ 3</option>
-                <option value="4">หมู่ 4</option>
-                <option value="5">หมู่ 5</option>
-              </select>
-            </div>
-          </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
-              <i class="fa-solid fa-print"></i>
-              <span>พิมพ์รายงาน / บันทึกเป็น PDF (แนวนอน)</span>
-            </button>
-            <button onclick="exportReportToGoogleDrive()" class="px-4 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
-              <i class="fa-brands fa-google-drive"></i>
-              <span>บันทึก PDF ลง Google Drive</span>
-            </button>
-            <button onclick="exportFullSystemCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
-              <i class="fa-solid fa-file-excel"></i>
-              <span>ส่งออกข้อมูลทั้งหมดเป็น CSV (Excel)</span>
-            </button>
+            <!-- Roster Table -->
+            <div class="overflow-x-auto max-h-[520px]">
+              <table class="doc-table text-sm">
+                <thead class="sticky top-0 z-10">
+                  <tr>
+                    <th>เลขที่</th>
+                    <th>รหัสประจำตัวนักเรียน</th>
+                    <th>ชื่อ - สกุล</th>
+                    <th>ชั้น</th>
+                    <th>ห้อง</th>
+                    <th>หมู่</th>
+                    <th>กอง</th>
+                    <th>ผกก.</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="manage-students-tbody"></tbody>
+              </table>
+            </div>
           </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-sea-900 text-sea-100 border-t-4 border-ocean-500 py-4 px-4 mt-10 no-print">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-compass text-ocean-400"></i>
+          <span>โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่ • สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่</span>
         </div>
-
-        <!-- Printable Preview Box -->
-        <div id="report-preview-container" class="bg-white rounded-2xl p-6 shadow-md border border-sea-200 print-container overflow-x-auto">
-          <!-- Populated dynamically -->
+        <div class="font-bold text-ocean-200 tracking-wide">
+          พัฒนาโดย ครูปัง :: ประจักษ์  ศรีวิทะ &copy; 2026
         </div>
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- VIEW 4: STUDENT ROSTER MANAGEMENT (จัดการรายชื่อลูกเสือ-เนตรนารี)       -->
-      <!-- ===================================================================== -->
-      <section id="view-students" class="hidden space-y-5 no-print">
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-lg font-extrabold text-sea-900 flex items-center gap-2">
-                <i class="fa-solid fa-users-gear text-ocean-600"></i>
-                <span>ฐานข้อมูลรายชื่อลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่</span>
-              </h2>
-              <p class="text-xs text-slate-500">เพิ่ม แก้ไข หรือรีเซ็ตข้อมูลตัวอย่างสำหรับทดสอบระบบ</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="resetSampleData()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-rotate-left"></i>
-                <span>โหลดข้อมูลตัวอย่างใหม่</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Add New Student Form -->
-          <form onsubmit="addNewStudent(event)" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 bg-sea-50/70 p-3.5 rounded-xl border border-sea-200 mb-5">
-            <input type="number" id="new-stu-no" placeholder="เลขที่" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
-            <input type="text" id="new-stu-id" placeholder="รหัสประจำตัว" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
-            <input type="text" id="new-stu-name" placeholder="ชื่อ - สกุล" required class="col-span-2 rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
-            <select id="new-stu-grade" class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white">
-              <option value="ม.1">ม.1</option>
-              <option value="ม.2">ม.2</option>
-              <option value="ม.3">ม.3</option>
-            </select>
-            <input type="text" id="new-stu-room" placeholder="ห้อง (เช่น 1)" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
-            <div class="flex gap-1.5">
-              <input type="number" id="new-stu-patrol" placeholder="หมู่" min="1" max="10" required class="w-1/2 rounded-lg border border-sea-200 px-2 py-1.5 text-sm bg-white" />
-              <input type="number" id="new-stu-troop" placeholder="กอง" min="1" max="10" required class="w-1/2 rounded-lg border border-sea-200 px-2 py-1.5 text-sm bg-white" />
-            </div>
-            <div class="flex gap-1.5">
-              <input type="text" id="new-stu-leader" placeholder="ชื่อ ผกก." required class="w-full rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
-              <button type="submit" class="px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shrink-0 cursor-pointer">
-                + เพิ่ม
-              </button>
-            </div>
-          </form>
-
-          <!-- Roster Table -->
-          <div class="overflow-x-auto">
-            <table class="doc-table text-sm">
-              <thead>
-                <tr>
-                  <th>เลขที่</th>
-                  <th>รหัสประจำตัวนักเรียน</th>
-                  <th>ชื่อ - สกุล</th>
-                  <th>ชั้น</th>
-                  <th>ห้อง</th>
-                  <th>หมู่</th>
-                  <th>กอง</th>
-                  <th>ผกก.</th>
-                  <th>จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="manage-students-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-    </main>
+      </div>
+    </footer>
   </div>
 
-  <!-- Footer -->
-  <footer class="bg-sea-900 text-sea-100 border-t-4 border-ocean-500 py-4 px-4 mt-10 no-print">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-compass text-ocean-400"></i>
-        <span>โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่ • สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่</span>
-      </div>
-      <div class="font-bold text-ocean-200 tracking-wide">
-        พัฒนาโดย ครูปัง :: ประจักษ์  ศรีวิทะ &copy; 2026
-      </div>
-    </div>
-  </footer>
-
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC (ARABIC NUMERALS)                          -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (LOGIN + GOOGLE SHEETS + BULK CSV)         -->
   <!-- ======================================================================= -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. STATE & DEFAULT SAMPLE DATA (โรงเรียนจอมทอง ม.1 - ม.3)
+    // 1. STATE, SHEET_ID, ACCOUNTS & DEFAULT SAMPLE DATA
     // -------------------------------------------------------------------------
-    const STORAGE_KEY_STUDENTS = 'ct_scout_students_v2';
-    const STORAGE_KEY_RECORDS  = 'ct_scout_records_v2';
-    const STORAGE_KEY_META     = 'ct_scout_meta_v2';
+    const TARGET_SHEET_ID      = '1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE';
+    const STORAGE_KEY_STUDENTS = 'ct_scout_students_v3';
+    const STORAGE_KEY_RECORDS  = 'ct_scout_records_v3';
+    const STORAGE_KEY_META     = 'ct_scout_meta_v3';
+    const SESSION_KEY_AUTH     = 'ct_scout_auth_session_v1';
+
+    // บัญชีครูเริ่มต้น
+    const DEFAULT_TEACHERS = [
+      { username: '0301', password: '0301', name: 'นายประจักษ์  ศรีวิทะ', position: 'ครูผู้กำกับลูกเสือ' }
+    ];
+
+    let selectedLoginRole = 'teacher';
+    let currentAuthSession = null;
 
     let currentMainTab = 'dashboard';
     let currentActivityMenu = 'register';
+    let pendingCsvStudents = [];
     let isGoogleAppsScript = (typeof google !== 'undefined' && google.script && google.script.run);
 
     const DEFAULT_STUDENTS = [
+      // นักเรียนตัวอย่างสำหรับทดสอบ Login (24032 / เด็กชายธนพล ใจมณี)
+      { no: 1, id: '24032', name: 'เด็กชายธนพล ใจมณี', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       // ม.1 กอง 1 หมู่ 1
-      { no: 1, id: '69101', name: 'ด.ช.กิตติกวิน อินต๊ะวงศ์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
-      { no: 2, id: '69102', name: 'ด.ช.ณัฐดนัย คำมูล', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
-      { no: 3, id: '69103', name: 'ด.ช.ธนกฤต จันทร์ทิพย์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
-      { no: 4, id: '69104', name: 'ด.ช.ภานุพงศ์ วงศ์ใหญ่', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 2, id: '69101', name: 'ด.ช.กิตติกวิน อินต๊ะวงศ์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
+      { no: 3, id: '69102', name: 'ด.ช.ณัฐดนัย คำมูล', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
+      { no: 4, id: '69103', name: 'ด.ช.ธนกฤต จันทร์ทิพย์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       // ม.1 กอง 1 หมู่ 2
       { no: 5, id: '69105', name: 'ด.ญ.กัญญารัตน์ ศรีบุญเรือง', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 6, id: '69106', name: 'ด.ญ.พิมพ์ชนก แสงคำ', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 7, id: '69107', name: 'ด.ญ.วรัญญา ไชยชนะ', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       // ม.2 กอง 1 หมู่ 1
-      { no: 8, id: '68201', name: 'ด.ช.ชินกฤต มณีรัตน์', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
-      { no: 9, id: '68202', name: 'ด.ช.ปิยวัฒน์ สุขสำราญ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
-      { no: 10, id: '68203', name: 'ด.ช.ศุภกร ทองคำ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 8, id: '68201', name: 'ด.ช.ชินกฤต มณีรัตน์', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
+      { no: 9, id: '68202', name: 'ด.ช.ปิยวัฒน์ สุขสำราญ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
+      { no: 10, id: '68203', name: 'ด.ช.ศุภกร ทองคำ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       // ม.2 กอง 1 หมู่ 2
       { no: 11, id: '68204', name: 'ด.ญ.ณัฐณิชา แก้วมณี', grade: 'ม.2', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 12, id: '68205', name: 'ด.ญ.ธัญญารัตน์ อุปนันท์', grade: 'ม.2', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       // ม.3 กอง 1 หมู่ 1
-      { no: 13, id: '67301', name: 'นายพัชรพล สมบัติมาก', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
-      { no: 14, id: '67302', name: 'นายธีรภัทร บุญมา', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 13, id: '67301', name: 'นายพัชรพล สมบัติมาก', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
+      { no: 14, id: '67302', name: 'นายธีรภัทร บุญมา', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 15, id: '67303', name: 'น.ส.กมลชนก ไชยวงศ์', grade: 'ม.3', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 16, id: '67304', name: 'น.ส.ปนัดดา รัตนากร', grade: 'ม.3', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' }
     ];
@@ -811,10 +1196,20 @@
     };
 
     // -------------------------------------------------------------------------
-    // 2. INITIALIZATION & STORAGE SYNC
+    // 2. INITIALIZATION & AUTHENTICATION LOGIC
     // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       loadFromLocalStorage();
+
+      try {
+        const savedSession = sessionStorage.getItem(SESSION_KEY_AUTH);
+        if (savedSession) {
+          currentAuthSession = JSON.parse(savedSession);
+        }
+      } catch (e) {
+        currentAuthSession = null;
+      }
+
       if (isGoogleAppsScript) {
         updateSyncBadge('กำลังเชื่อมต่อ Google Sheets...', 'amber');
         google.script.run
@@ -833,12 +1228,10 @@
               }
               saveToLocalStorage();
               if (res.sheetUrl) {
-                const link = document.getElementById('open-sheet-link');
-                link.href = res.sheetUrl;
-                link.classList.remove('hidden');
+                document.getElementById('open-sheet-link').href = res.sheetUrl;
               }
-              updateSyncBadge('เชื่อมต่อ Google Sheets & Drive สำเร็จ', 'emerald');
-              refreshAllViews();
+              updateSyncBadge('เชื่อมต่อ Google Sheets (1e6P8...24gYE) สำเร็จ', 'emerald');
+              if (currentAuthSession) applyAuthenticatedSession(currentAuthSession);
             } else {
               updateSyncBadge('โหมดออฟไลน์ (LocalStorage)', 'sky');
             }
@@ -848,12 +1241,281 @@
           })
           .getInitialData();
       } else {
-        updateSyncBadge('โหมดเบราว์เซอร์ (บันทึกอัตโนมัติใน LocalStorage)', 'sky');
+        updateSyncBadge('โหมดเบราว์เซอร์ (LocalStorage + พร้อมซิงค์ Sheets)', 'sky');
       }
 
-      refreshAllViews();
+      if (currentAuthSession) {
+        applyAuthenticatedSession(currentAuthSession);
+      } else {
+        showLoginScreen();
+      }
     });
 
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      const tabTeacher = document.getElementById('role-tab-teacher');
+      const tabStudent = document.getElementById('role-tab-student');
+      const hintBox    = document.getElementById('login-role-hint');
+      const userLabel  = document.getElementById('login-username-label');
+      const passLabel  = document.getElementById('login-password-label');
+      const userInput  = document.getElementById('login-username');
+      const passInput  = document.getElementById('login-password');
+
+      document.getElementById('login-error-box').classList.add('hidden');
+
+      if (role === 'teacher') {
+        tabTeacher.className = 'py-2.5 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition bg-white text-sea-900 shadow cursor-pointer';
+        tabStudent.className = 'py-2.5 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition text-slate-600 hover:text-sea-900 cursor-pointer';
+        hintBox.innerHTML = `<i class="fa-solid fa-circle-info text-ocean-600 mr-1"></i><strong>สำหรับครูผู้กำกับ:</strong> กรอกรหัสประจำตัวครู (Username) และรหัสผ่าน (Password) เพื่อบันทึกคะแนนและจัดการข้อมูล`;
+        userLabel.textContent = 'ชื่อผู้ใช้ (Username ครู)';
+        passLabel.textContent = 'รหัสผ่าน (Password)';
+        userInput.placeholder = 'เช่น 0301';
+        passInput.placeholder = 'กรอกรหัสผ่านครู...';
+      } else {
+        tabStudent.className = 'py-2.5 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition bg-white text-ocean-800 shadow cursor-pointer';
+        tabTeacher.className = 'py-2.5 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition text-slate-600 hover:text-sea-900 cursor-pointer';
+        hintBox.innerHTML = `<i class="fa-solid fa-circle-info text-sea-600 mr-1"></i><strong>สำหรับนักเรียน:</strong> กรอก <strong>รหัสประจำตัวนักเรียน</strong> ในช่อง Username และ Password เพื่อตรวจสอบคะแนนเข้าค่ายของตนเอง`;
+        userLabel.textContent = 'รหัสประจำตัวนักเรียน (Username)';
+        passLabel.textContent = 'รหัสประจำตัวนักเรียน (Password)';
+        userInput.placeholder = 'เช่น 24032';
+        passInput.placeholder = 'กรอกรหัสประจำตัวนักเรียน...';
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('login-password');
+      const icon  = document.getElementById('login-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function quickDemoLogin(role, username, password) {
+      selectLoginRole(role);
+      document.getElementById('login-username').value = username;
+      document.getElementById('login-password').value = password;
+      processLogin(role, username, password);
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = toArabicDigits(document.getElementById('login-username').value.trim());
+      const password = toArabicDigits(document.getElementById('login-password').value.trim());
+      processLogin(selectedLoginRole, username, password);
+    }
+
+    function processLogin(role, username, password) {
+      const errorBox  = document.getElementById('login-error-box');
+      const errorText = document.getElementById('login-error-text');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      errorBox.classList.add('hidden');
+
+      if (role === 'teacher') {
+        const teacher = DEFAULT_TEACHERS.find(t => t.username === username && t.password === password);
+        if (teacher) {
+          completeLogin({ role: 'teacher', user: teacher });
+          return;
+        }
+      } else if (role === 'student') {
+        const stu = students.find(s => String(s.id).trim() === username && String(s.id).trim() === password);
+        if (stu) {
+          completeLogin({ role: 'student', user: stu });
+          return;
+        }
+      }
+
+      if (isGoogleAppsScript) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>กำลังตรวจสอบสิทธิ์จาก Google Sheets...</span>`;
+        google.script.run
+          .withSuccessHandler((res) => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>เข้าสู่ระบบ</span>`;
+            if (res && res.status === 'success') {
+              if (res.role !== role) {
+                errorText.textContent = res.role === 'teacher'
+                  ? 'รหัสนี้เป็นบัญชีครู กรุณาเลือกแท็บ "สำหรับครู (Teacher)"'
+                  : 'รหัสนี้เป็นบัญชีนักเรียน กรุณาเลือกแท็บ "สำหรับนักเรียน (Student)"';
+                errorBox.classList.remove('hidden');
+                return;
+              }
+              completeLogin({ role: res.role, user: res.user });
+            } else {
+              errorText.textContent = (res && res.message) ? res.message : 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+              errorBox.classList.remove('hidden');
+            }
+          })
+          .withFailureHandler(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>เข้าสู่ระบบ</span>`;
+            errorText.textContent = 'ชื่อผู้ใช้ (Username) หรือรหัสผ่าน (Password) ไม่ถูกต้อง';
+            errorBox.classList.remove('hidden');
+          })
+          .authenticateUser(username, password);
+      } else {
+        errorText.textContent = role === 'teacher'
+          ? 'รหัสผ่านครูไม่ถูกต้อง (ทดสอบครู: 0301 / 0301)'
+          : 'ไม่พบรหัสประจำตัวนักเรียนในระบบ หรือรหัสผ่านไม่ถูกต้อง (ทดสอบนักเรียน: 24032)';
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function completeLogin(sessionObj) {
+      currentAuthSession = sessionObj;
+      sessionStorage.setItem(SESSION_KEY_AUTH, JSON.stringify(sessionObj));
+      applyAuthenticatedSession(sessionObj);
+      showToast(`ยินดีต้อนรับ ${sessionObj.user.name}`, 'success');
+    }
+
+    function applyAuthenticatedSession(sessionObj) {
+      document.getElementById('login-screen').classList.add('hidden');
+      const appShell = document.getElementById('app-shell');
+      appShell.classList.remove('hidden');
+      appShell.classList.add('flex');
+
+      const roleBadge = document.getElementById('header-role-badge');
+      const userName  = document.getElementById('header-user-name');
+      const userId    = document.getElementById('header-user-id');
+
+      if (sessionObj.role === 'teacher') {
+        roleBadge.className = 'px-2.5 py-1 rounded-lg bg-ocean-500 text-white font-extrabold text-xs';
+        roleBadge.innerHTML = `<i class="fa-solid fa-chalkboard-user mr-1"></i>ครู (Teacher)`;
+        userName.textContent = sessionObj.user.name;
+        userId.textContent   = `(รหัส: ${sessionObj.user.username})`;
+
+        document.getElementById('teacher-cloud-bar').classList.remove('hidden');
+        document.getElementById('teacher-nav-bar').classList.remove('hidden');
+        document.getElementById('view-student-portal').classList.add('hidden');
+
+        const supInput = document.getElementById('global-supervisor-input');
+        if (supInput && !supInput.value) {
+          supInput.value = sessionObj.user.name;
+        }
+
+        switchMainTab('dashboard');
+      } else {
+        roleBadge.className = 'px-2.5 py-1 rounded-lg bg-sky-500 text-white font-extrabold text-xs';
+        roleBadge.innerHTML = `<i class="fa-solid fa-user-graduate mr-1"></i>นักเรียน (Student)`;
+        userName.textContent = sessionObj.user.name;
+        userId.textContent   = `(รหัสประจำตัว: ${sessionObj.user.id || sessionObj.user.username})`;
+
+        document.getElementById('teacher-cloud-bar').classList.add('hidden');
+        document.getElementById('teacher-nav-bar').classList.add('hidden');
+        ['dashboard', 'record', 'report', 'students'].forEach(t => {
+          document.getElementById('view-' + t).classList.add('hidden');
+        });
+        document.getElementById('view-student-portal').classList.remove('hidden');
+
+        renderStudentPortal(sessionObj.user);
+      }
+    }
+
+    function logoutUser() {
+      currentAuthSession = null;
+      sessionStorage.removeItem(SESSION_KEY_AUTH);
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      showLoginScreen();
+      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+    }
+
+    function showLoginScreen() {
+      const appShell = document.getElementById('app-shell');
+      appShell.classList.add('hidden');
+      appShell.classList.remove('flex');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. STUDENT PORTAL RENDERING (สำหรับนักเรียน เช่น 24032)
+    // -------------------------------------------------------------------------
+    function renderStudentPortal(studentUser) {
+      const sid = String(studentUser.id || studentUser.username);
+      const stu = students.find(s => String(s.id) === sid) || studentUser;
+      const r   = getStudentRecord(sid);
+      const sc  = calculateStudentScores100(sid);
+
+      document.getElementById('student-portal-profile').innerHTML = `
+        <div>
+          <span class="text-slate-500 block text-xs">รหัสประจำตัวนักเรียน</span>
+          <strong class="text-sea-900 font-mono text-base">${stu.id}</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block text-xs">ชื่อ - สกุล</span>
+          <strong class="text-sea-900 text-base">${stu.name}</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block text-xs">ระดับชั้น / ห้อง / กอง / หมู่</span>
+          <strong class="text-sea-900 text-base">${stu.grade}/${stu.room} • กอง ${stu.troop} • หมู่ ${stu.patrol}</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block text-xs">สถานะการลงทะเบียนเข้าค่าย</span>
+          <strong class="${r.attendance === 'เข้าร่วมกิจกรรม' ? 'text-emerald-700' : 'text-rose-700'} text-base">${r.attendance || 'เข้าร่วมกิจกรรม'}</strong>
+        </div>
+      `;
+
+      document.getElementById('student-portal-kpis').innerHTML = `
+        <div class="bg-sea-50 border border-sea-200 rounded-2xl p-4 text-center">
+          <span class="text-xs font-bold text-slate-600 block">คะแนนรวมทุกกิจกรรม</span>
+          <span class="text-3xl font-extrabold text-sea-900 mt-1 block">${sc.total} <span class="text-sm font-normal text-slate-500">/ 100</span></span>
+        </div>
+        <div class="bg-ocean-50 border border-ocean-200 rounded-2xl p-4 text-center">
+          <span class="text-xs font-bold text-slate-600 block">ระดับคุณภาพ</span>
+          <span class="text-3xl font-extrabold text-ocean-800 mt-1 block">${sc.quality}</span>
+        </div>
+        <div class="${sc.passFail === 'ผ่าน' ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} border rounded-2xl p-4 text-center">
+          <span class="text-xs font-bold text-slate-600 block">ผลการประเมินกิจกรรม (ผ / มผ)</span>
+          <span class="text-3xl font-extrabold ${sc.passFail === 'ผ่าน' ? 'text-emerald-700' : 'text-rose-700'} mt-1 block">${sc.passFail}</span>
+        </div>
+      `;
+
+      const activityRows = [
+        { no: 1, name: 'กิจกรรมการเดินทางไกล', max: 20, score: sc.hiking, passMin: 10, sup: r.hiking?.sup || stu.leader },
+        { no: 2, name: 'กิจกรรมฐานผจญภัย', max: 20, score: sc.adventure, passMin: 10, sup: r.adventure?.sup || stu.leader },
+        { no: 3, name: 'กิจกรรมชาวค่าย (ครั้งที่ 1)', max: 10, score: sc.camp1, passMin: 5, sup: r.camp1?.sup || stu.leader },
+        { no: 4, name: 'กิจกรรมชาวค่าย (ครั้งที่ 2)', max: 10, score: sc.camp2, passMin: 5, sup: r.camp2?.sup || stu.leader },
+        { no: 5, name: 'วิชาลูกเสือสูทกรรม', max: 10, score: sc.cooking, passMin: 5, sup: r.cooking?.sup || stu.leader },
+        { no: 6, name: 'กิจกรรมรอบกองไฟ', max: 20, score: sc.campfire, passMin: 10, sup: r.campfire?.sup || stu.leader },
+        { no: 7, name: 'กิจกรรมฐานบุกเบิก', max: 10, score: sc.pioneering, passMin: 5, sup: r.pioneering?.sup || stu.leader }
+      ];
+
+      const tbody = document.getElementById('student-portal-tbody');
+      tbody.innerHTML = activityRows.map(item => {
+        const passed = item.score >= item.passMin;
+        return `
+          <tr class="hover:bg-sea-50">
+            <td class="text-center font-semibold">${item.no}</td>
+            <td class="text-left font-medium">${item.name}</td>
+            <td class="text-center">${item.max}</td>
+            <td class="text-center font-extrabold bg-ocean-50/60 text-sea-900">${item.score}</td>
+            <td class="text-center text-slate-600">${item.passMin} ขึ้นไป</td>
+            <td class="text-center font-bold ${passed ? 'text-emerald-700' : 'text-rose-700'}">${passed ? 'ผ่าน' : 'ไม่ผ่าน'}</td>
+            <td class="text-center text-xs">${item.sup || '-'}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-sea-100/80 font-extrabold text-sea-950">
+          <td colspan="2" class="text-center">รวมคะแนนทั้งหมด</td>
+          <td class="text-center">100</td>
+          <td class="text-center text-base bg-ocean-200/70">${sc.total}</td>
+          <td class="text-center">50 ขึ้นไป</td>
+          <td class="text-center ${sc.passFail === 'ผ่าน' ? 'text-emerald-700' : 'text-rose-700'}">${sc.passFail} (${sc.quality})</td>
+          <td class="text-center">-</td>
+        </tr>
+      `;
+
+      const logStatus = (r.logistics && r.logistics.status === 'received') ? 'รับสิ่งของ/อุปกรณ์เรียบร้อยแล้ว' : 'ยังไม่ได้รับสิ่งของ';
+      document.getElementById('student-logistics-note').textContent = `สถานะรับ-ส่งสิ่งของ: ${logStatus}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. STORAGE & CLOUD SYNC
+    // -------------------------------------------------------------------------
     function loadFromLocalStorage() {
       try {
         const s = localStorage.getItem(STORAGE_KEY_STUDENTS);
@@ -877,21 +1539,13 @@
         const high = idx % 4 !== 3;
         init[s.id] = {
           attendance: 'เข้าร่วมกิจกรรม',
-          // เดินทางไกล เต็ม 20 (8 + 6 + 6)
           hiking:     { c1: high ? 8 : 3, c2: high ? 5 : 3, c3: high ? 6 : 3, sup: s.leader },
-          // ชาวค่าย 1 เต็ม 10 (3 + 2 + 2 + 3)
           camp1:      { c1: high ? 3 : 2, c2: high ? 2 : 1, c3: high ? 2 : 1, c4: high ? 3 : 1, sup: s.leader },
-          // สูทกรรม เต็ม 10 (3 + 2 + 3 + 2)
           cooking:    { c1: high ? 3 : 2, c2: high ? 2 : 1, c3: high ? 3 : 1, c4: high ? 2 : 1, sup: s.leader },
-          // ชาวค่าย 2 เต็ม 10 (3 + 2 + 2 + 3)
           camp2:      { c1: high ? 3 : 2, c2: high ? 2 : 1, c3: high ? 2 : 1, c4: high ? 3 : 1, sup: s.leader },
-          // รอบกองไฟ เต็ม 20 (8 + 6 + 6)
           campfire:   { c1: high ? 8 : 3, c2: high ? 6 : 3, c3: high ? 5 : 3, sup: s.leader },
-          // ผจญภัย เต็ม 20 (10 + 5 + 5)
           adventure:  { c1: high ? 9 : 4, c2: high ? 5 : 2, c3: high ? 5 : 2, sup: s.leader },
-          // บุกเบิก เต็ม 10 (4 + 3 + 3)
           pioneering: { c1: high ? 4 : 2, c2: high ? 3 : 1, c3: high ? 3 : 1, sup: s.leader },
-          // รับส่ง-สิ่งของ
           logistics:  { status: 'received', sup: s.leader }
         };
       });
@@ -917,17 +1571,15 @@
     function syncWithGoogleCloud(notify = true) {
       saveToLocalStorage();
       if (!isGoogleAppsScript) {
-        if (notify) showToast('บันทึกข้อมูลใน LocalStorage เรียบร้อย (พร้อมซิงค์เมื่ออัปโหลดขึ้น Google Apps Script)', 'info');
+        if (notify) showToast('บันทึกข้อมูลใน LocalStorage เรียบร้อย (พร้อมซิงค์เข้าชีต 1e6P8...24gYE เมื่อรันบน Google Apps Script)', 'info');
         return;
       }
       updateSyncBadge('กำลังซิงค์ข้อมูลขึ้น Google Sheets...', 'amber');
       google.script.run
         .withSuccessHandler((res) => {
-          updateSyncBadge('ซิงค์ Google Sheets ล่าสุดแล้ว', 'emerald');
+          updateSyncBadge('ซิงค์ Google Sheets (1e6P8...24gYE) สำเร็จแล้ว', 'emerald');
           if (res && res.sheetUrl) {
-            const link = document.getElementById('open-sheet-link');
-            link.href = res.sheetUrl;
-            link.classList.remove('hidden');
+            document.getElementById('open-sheet-link').href = res.sheetUrl;
           }
           if (notify) showToast('บันทึกและซิงค์ข้อมูลขึ้น Google Sheets สำเร็จ!', 'success');
         })
@@ -938,18 +1590,318 @@
         .syncRecordsToSheet(records, formMeta);
     }
 
-    function updateSyncBadge(text, color) {
+    function updateSyncBadge(text) {
       const elText = document.getElementById('sync-status-text');
       if (elText) elText.textContent = text;
     }
 
     // -------------------------------------------------------------------------
-    // 3. DIRECT SCORING HELPERS (ARABIC NUMERALS, SUM = 100)
+    // 5. BULK CSV IMPORT ENGINE (UTF-8 & WINDOWS-874 + ARABIC NORMALIZATION)
+    // -------------------------------------------------------------------------
+    function toArabicDigits(str) {
+      if (str === null || str === undefined) return '';
+      const thaiDigits = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
+      return String(str).replace(/[๐-๙]/g, ch => thaiDigits.indexOf(ch));
+    }
+
+    function normalizeGradeValue(rawGrade) {
+      const cleaned = toArabicDigits(rawGrade).replace(/\s+/g, '');
+      if (cleaned === '1' || cleaned === 'ม1' || cleaned === 'ม.1') return 'ม.1';
+      if (cleaned === '2' || cleaned === 'ม2' || cleaned === 'ม.2') return 'ม.2';
+      if (cleaned === '3' || cleaned === 'ม3' || cleaned === 'ม.3') return 'ม.3';
+      return cleaned || 'ม.1';
+    }
+
+    function downloadStudentCsvTemplate() {
+      const headers = ['เลขที่', 'รหัสประจำตัว', 'ชื่อ - สกุล', 'ชั้น', 'ห้อง', 'หมู่', 'กอง', 'ผกก.'];
+      const sampleRows = [
+        headers,
+        ['1', '24032', 'เด็กชายธนพล ใจมณี', 'ม.1', '1', '1', '1', 'นายประจักษ์  ศรีวิทะ'],
+        ['2', '69101', 'ด.ช.กิตติกวิน อินต๊ะวงศ์', 'ม.1', '1', '1', '1', 'นายประจักษ์  ศรีวิทะ'],
+        ['3', '68201', 'ด.ช.ชินกฤต มณีรัตน์', 'ม.2', '1', '1', '1', 'นายประจักษ์  ศรีวิทะ'],
+        ['4', '67301', 'นายพัชรพล สมบัติมาก', 'ม.3', '1', '1', '1', 'นายประจักษ์  ศรีวิทะ']
+      ];
+      downloadCSV('แบบฟอร์มนำเข้ารายชื่อลูกเสือ_โรงเรียนจอมทอง.csv', sampleRows);
+    }
+
+    function handleCsvDragOver(e) {
+      e.preventDefault();
+      document.getElementById('csv-dropzone').classList.add('border-ocean-600', 'bg-ocean-100/60');
+    }
+
+    function handleCsvDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('csv-dropzone').classList.remove('border-ocean-600', 'bg-ocean-100/60');
+    }
+
+    function handleCsvDrop(e) {
+      e.preventDefault();
+      handleCsvDragLeave(e);
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processCsvFile(e.dataTransfer.files[0]);
+      }
+    }
+
+    function handleCsvFileSelect(e) {
+      if (e.target.files && e.target.files.length > 0) {
+        processCsvFile(e.target.files[0]);
+      }
+      e.target.value = '';
+    }
+
+    function processCsvFile(file) {
+      if (!file.name.toLowerCase().endsWith('.csv')) {
+        showToast('กรุณาเลือกไฟล์นามสกุล .csv เท่านั้น', 'warning');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const buffer = evt.target.result;
+        let text = '';
+        try {
+          const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
+          text = utf8Decoder.decode(buffer);
+        } catch (err) {
+          const thaiDecoder = new TextDecoder('windows-874');
+          text = thaiDecoder.decode(buffer);
+        }
+        parseStudentCsvText(text, file.name);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function parseCsvLines(text) {
+      const rows = [];
+      let currentRow = [];
+      let currentField = '';
+      let insideQuotes = false;
+      const cleanText = text.replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const char = cleanText[i];
+        const nextChar = cleanText[i + 1];
+
+        if (insideQuotes) {
+          if (char === '"' && nextChar === '"') {
+            currentField += '"';
+            i++;
+          } else if (char === '"') {
+            insideQuotes = false;
+          } else {
+            currentField += char;
+          }
+        } else {
+          if (char === '"') {
+            insideQuotes = true;
+          } else if (char === ',') {
+            currentRow.push(currentField.trim());
+            currentField = '';
+          } else if (char === '\r' && nextChar === '\n') {
+            currentRow.push(currentField.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = '';
+            i++;
+          } else if (char === '\n' || char === '\r') {
+            currentRow.push(currentField.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = '';
+          } else {
+            currentField += char;
+          }
+        }
+      }
+
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField.trim());
+        rows.push(currentRow);
+      }
+
+      return rows.filter(r => r.some(cell => cell !== ''));
+    }
+
+    function parseStudentCsvText(text, fileName) {
+      const rawRows = parseCsvLines(text);
+      if (rawRows.length === 0) {
+        showToast('ไม่พบข้อมูลในไฟล์ CSV ที่เลือก', 'error');
+        return;
+      }
+
+      let startIdx = 0;
+      const firstRowJoined = rawRows[0].join(' ');
+      if (firstRowJoined.includes('ชื่อ') || firstRowJoined.includes('รหัส') || firstRowJoined.includes('เลขที่')) {
+        startIdx = 1;
+      }
+
+      const parsed = [];
+      let skipped = 0;
+
+      for (let i = startIdx; i < rawRows.length; i++) {
+        const cols = rawRows[i];
+        if (cols.length < 3) {
+          skipped++;
+          continue;
+        }
+
+        const rawNo     = toArabicDigits(cols[0] || '').trim();
+        const rawId     = toArabicDigits(cols[1] || '').trim();
+        const rawName   = (cols[2] || '').trim();
+        const rawGrade  = normalizeGradeValue(cols[3] || 'ม.1');
+        const rawRoom   = toArabicDigits(cols[4] || '1').trim();
+        const rawPatrol = toArabicDigits(cols[5] || '1').trim();
+        const rawTroop  = toArabicDigits(cols[6] || '1').trim();
+        const rawLeader = (cols[7] || '').trim();
+
+        if (!rawId || !rawName) {
+          skipped++;
+          continue;
+        }
+
+        parsed.push({
+          no: parseInt(rawNo, 10) || (parsed.length + 1),
+          id: rawId,
+          name: rawName,
+          grade: rawGrade,
+          room: rawRoom || '1',
+          patrol: rawPatrol || '1',
+          troop: rawTroop || '1',
+          leader: rawLeader || 'นายประจักษ์  ศรีวิทะ'
+        });
+      }
+
+      if (parsed.length === 0) {
+        showToast('ไม่พบข้อมูลรายชื่อที่ถูกต้อง กรุณาตรวจสอบลำดับคอลัมน์ในไฟล์ CSV', 'error');
+        return;
+      }
+
+      pendingCsvStudents = parsed;
+
+      const countM1 = parsed.filter(s => s.grade === 'ม.1').length;
+      const countM2 = parsed.filter(s => s.grade === 'ม.2').length;
+      const countM3 = parsed.filter(s => s.grade === 'ม.3').length;
+
+      document.getElementById('csv-preview-title').textContent =
+        `ตรวจสอบข้อมูลจากไฟล์ "${fileName}" (พบทั้งหมด ${parsed.length} คน)`;
+      document.getElementById('csv-preview-summary').innerHTML =
+        `แบ่งเป็น: <strong>ชั้น ม.1 = ${countM1} คน</strong> | <strong>ชั้น ม.2 = ${countM2} คน</strong> | <strong>ชั้น ม.3 = ${countM3} คน</strong>` +
+        (skipped > 0 ? ` <span class="text-amber-700">(ข้ามแถวที่ข้อมูลไม่ครบ ${skipped} แถว)</span>` : '');
+
+      const previewSlice = parsed.slice(0, 15);
+      const tbody = document.getElementById('csv-preview-tbody');
+      let rowsHtml = previewSlice.map((s, idx) => `
+        <tr class="hover:bg-sea-50">
+          <td class="text-center font-semibold">${idx + 1}</td>
+          <td class="text-center">${s.no}</td>
+          <td class="text-center font-mono">${s.id}</td>
+          <td class="text-left font-medium">${s.name}</td>
+          <td class="text-center">${s.grade}</td>
+          <td class="text-center">${s.room}</td>
+          <td class="text-center">${s.patrol}</td>
+          <td class="text-center">${s.troop}</td>
+          <td class="text-left">${s.leader}</td>
+        </tr>
+      `).join('');
+
+      if (parsed.length > 15) {
+        rowsHtml += `
+          <tr class="bg-sea-50 text-sea-800 font-bold">
+            <td colspan="9" class="text-center py-2">
+              ... และรายการอื่น ๆ อีก ${parsed.length - 15} คน (รวมทั้งหมด ${parsed.length} คน) ...
+            </td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHtml;
+      document.getElementById('csv-preview-box').classList.remove('hidden');
+      showToast(`อ่านไฟล์สำเร็จ พบรายชื่อ ${parsed.length} คน กรุณากดปุ่ม "ยืนยันนำเข้าข้อมูลทั้งหมด"`, 'info');
+    }
+
+    function cancelCsvImport() {
+      pendingCsvStudents = [];
+      document.getElementById('csv-preview-box').classList.add('hidden');
+    }
+
+    function confirmCsvImport() {
+      if (!pendingCsvStudents || pendingCsvStudents.length === 0) return;
+
+      const mode = document.getElementById('csv-import-mode').value;
+      const importedCount = pendingCsvStudents.length;
+
+      if (mode === 'replace') {
+        students = JSON.parse(JSON.stringify(pendingCsvStudents));
+        const validIds = new Set(students.map(s => s.id));
+        Object.keys(records).forEach(sid => {
+          if (!validIds.has(sid)) delete records[sid];
+        });
+        students.forEach(s => getStudentRecord(s.id));
+      } else {
+        const indexById = new Map();
+        students.forEach((s, idx) => indexById.set(String(s.id), idx));
+
+        pendingCsvStudents.forEach(newStu => {
+          const sid = String(newStu.id);
+          if (indexById.has(sid)) {
+            students[indexById.get(sid)] = newStu;
+          } else {
+            indexById.set(sid, students.length);
+            students.push(newStu);
+          }
+          getStudentRecord(sid);
+        });
+      }
+
+      saveToLocalStorage();
+
+      if (isGoogleAppsScript) {
+        updateSyncBadge(`กำลังอัปโหลดรายชื่อ ${students.length} คน ขึ้น Google Sheets...`, 'amber');
+        google.script.run
+          .withSuccessHandler(() => {
+            google.script.run.syncRecordsToSheet(records, formMeta);
+            updateSyncBadge('ซิงค์รายชื่อและคะแนนขึ้น Google Sheets สำเร็จ', 'emerald');
+            showToast(`นำเข้าและซิงค์รายชื่อ ${importedCount} คน ขึ้น Google Sheets เรียบร้อยแล้ว!`, 'success');
+          })
+          .withFailureHandler((err) => {
+            updateSyncBadge('บันทึกในเบราว์เซอร์แล้ว (ซิงค์ไม่สำเร็จ)', 'rose');
+            showToast('นำเข้าข้อมูลในเครื่องสำเร็จ แต่ซิงค์ Sheets ไม่สำเร็จ: ' + err.message, 'warning');
+          })
+          .syncStudentsToSheet(students);
+      } else {
+        showToast(`นำเข้ารายชื่อลูกเสือ-เนตรนารี จำนวน ${importedCount} คน เรียบร้อยแล้ว!`, 'success');
+      }
+
+      cancelCsvImport();
+      refreshAllViews();
+    }
+
+    function exportRosterOnlyCSV() {
+      const headers = ['เลขที่', 'รหัสประจำตัว', 'ชื่อ - สกุล', 'ชั้น', 'ห้อง', 'หมู่', 'กอง', 'ผกก.'];
+      const rows = [headers, ...students.map(s => [s.no, s.id, s.name, s.grade, s.room, s.patrol, s.troop, s.leader])];
+      downloadCSV('ฐานข้อมูลรายชื่อลูกเสือ_โรงเรียนจอมทอง_2570.csv', rows);
+    }
+
+    function clearAllStudents() {
+      if (!confirm('ยืนยันการล้างรายชื่อลูกเสือ-เนตรนารีทั้งหมดในระบบ?')) return;
+      students = [];
+      records = {};
+      saveToLocalStorage();
+      if (isGoogleAppsScript) {
+        google.script.run.syncStudentsToSheet([]);
+        google.script.run.syncRecordsToSheet({}, formMeta);
+      }
+      refreshAllViews();
+      showToast('ล้างรายชื่อทั้งหมดเรียบร้อยแล้ว', 'info');
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SCORING HELPERS (ARABIC NUMERALS, SUM = 100)
     // -------------------------------------------------------------------------
     function getStudentRecord(sid) {
       if (!records[sid]) {
         const stu = students.find(x => x.id === sid);
-        const defLeader = stu ? stu.leader : '';
+        const defLeader = stu ? stu.leader : 'นายประจักษ์  ศรีวิทะ';
         records[sid] = {
           attendance: 'เข้าร่วมกิจกรรม',
           hiking:     { c1: 0, c2: 0, c3: 0, sup: defLeader },
@@ -965,11 +1917,6 @@
       return records[sid];
     }
 
-    /**
-     * คำนวณคะแนนรวม 100 คะแนน:
-     * เดินทางไกล (20) + ผจญภัย (20) + ตรวจค่าย 1 (10) + ตรวจค่าย 2 (10)
-     * + สูทกรรม (10) + รอบกองไฟ (20) + บุกเบิก (10) = 100 คะแนน
-     */
     function calculateStudentScores100(sid) {
       const r = getStudentRecord(sid);
 
@@ -1007,7 +1954,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 4. NAVIGATION TABS
+    // 7. TEACHER NAVIGATION TABS
     // -------------------------------------------------------------------------
     function switchMainTab(tabName) {
       currentMainTab = tabName;
@@ -1030,6 +1977,10 @@
     }
 
     function refreshAllViews() {
+      if (currentAuthSession && currentAuthSession.role === 'student') {
+        renderStudentPortal(currentAuthSession.user);
+        return;
+      }
       renderDashboard();
       renderActivityWorkspace();
       renderReportPreview();
@@ -1037,7 +1988,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. DASHBOARD RENDERING (ARABIC NUMERALS SUMMARY + INDIVIDUAL)
+    // 8. DASHBOARD RENDERING (ARABIC NUMERALS)
     // -------------------------------------------------------------------------
     function renderDashboard() {
       const fGrade  = document.getElementById('dash-filter-grade').value;
@@ -1175,7 +2126,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. RECORDING WORKSPACE (LEFT MENU & OFFICIAL LANDSCAPE FORMS)
+    // 9. RECORDING WORKSPACE
     // -------------------------------------------------------------------------
     function onRecFilterChange() {
       renderActivityWorkspace();
@@ -1233,12 +2184,11 @@
           <div class="text-center py-12 text-slate-500">
             <i class="fa-solid fa-folder-open text-4xl text-sea-300 mb-3 block"></i>
             <p class="font-bold text-base">ไม่พบรายชื่อลูกเสือ-เนตรนารีในระดับชั้น / กอง / หมู่ที่เลือก</p>
-            <p class="text-xs mt-1">ลองเปลี่ยนตัวกรองด้านบน หรือเพิ่มรายชื่อในแท็บ "จัดการข้อมูลลูกเสือ-เนตรนารี"</p>
+            <p class="text-xs mt-1">ลองเปลี่ยนตัวกรองด้านบน หรือนำเข้ารายชื่อในแท็บ "จัดการข้อมูลลูกเสือ-เนตรนารี"</p>
           </div>
         `;
       }
 
-      // 0. ข้อมูลลูกเสือ-เนตรนารีพื้นฐาน
       if (menuKey === 'roster') {
         return `
           <div class="text-center mb-4">
@@ -1278,12 +2228,11 @@
         `;
       }
 
-      // 1. ลงทะเบียนเข้าค่าย
       if (menuKey === 'register') {
         return `
           <div class="text-center mb-4">
             <h3 class="text-lg font-extrabold text-sea-900">แบบลงทะเบียนเข้าค่ายพักแรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่</h3>
-            <p class="text-xs text-slate-600">ณ ค่ายลูกเสือชั่วคราวน้ำพุร้อนเทพพนม อำเภอแม่แจ่ม จังหวัดเชียงใหม่</p>
+            <p class="text-xs text-slate-600">ณ ค่ายลูกเสือชั่วคราวบ่อน้ำพุร้อนเทพพนม ในเขตอุทยานแห่งชาติออบหลวง อ.แม่แจ่ม จ.เชียงใหม่</p>
           </div>
           <div class="overflow-x-auto">
             <table class="doc-table text-sm">
@@ -1331,7 +2280,6 @@
         `;
       }
 
-      // 2. เดินทางไกล (รวม 20 คะแนน: 8 + 6 + 6 | ผ่าน 10-20, ไม่ผ่าน 0-9)
       if (menuKey === 'hiking') {
         const meta = formMeta.hiking || {};
         return `
@@ -1389,7 +2337,6 @@
         `;
       }
 
-      // 3 & 5. ชาวค่าย 1 และ ชาวค่าย 2 (รวม 10 คะแนน: 3 + 2 + 2 + 3 | ผ่าน 5-10, ไม่ผ่าน 0-4)
       if (menuKey === 'camp1' || menuKey === 'camp2') {
         const meta = formMeta[menuKey] || {};
         return `
@@ -1454,7 +2401,6 @@
         `;
       }
 
-      // 4. สูทกรรม (รวม 10 คะแนน: 3 + 2 + 3 + 2 | ผ่าน 5-10, ไม่ผ่าน 0-4)
       if (menuKey === 'cooking') {
         const meta = formMeta.cooking || {};
         return `
@@ -1519,7 +2465,6 @@
         `;
       }
 
-      // 6. รอบกองไฟ (รวม 20 คะแนน: 8 + 6 + 6 | ผ่าน 10-20, ไม่ผ่าน 0-9)
       if (menuKey === 'campfire') {
         const meta = formMeta.campfire || {};
         return `
@@ -1580,7 +2525,6 @@
         `;
       }
 
-      // 7. ผจญภัย (รวม 20 คะแนน: 10 + 5 + 5 | ผ่าน 10-20, ไม่ผ่าน 0-9)
       if (menuKey === 'adventure') {
         const meta = formMeta.adventure || {};
         return `
@@ -1638,7 +2582,6 @@
         `;
       }
 
-      // 8. บุกเบิก (รวม 10 คะแนน: 4 + 3 + 3 | ผ่าน 5-10, ไม่ผ่าน 0-4)
       if (menuKey === 'pioneering') {
         const meta = formMeta.pioneering || {};
         return `
@@ -1699,7 +2642,6 @@
         `;
       }
 
-      // 9. รับส่ง-สิ่งของ
       if (menuKey === 'logistics') {
         const meta = formMeta.logistics || {};
         return `
@@ -1813,7 +2755,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. LIVE SCORE & STATUS HANDLERS
+    // 10. LIVE SCORE & STATUS HANDLERS
     // -------------------------------------------------------------------------
     function updateFormMeta(menuKey, key, val) {
       if (!formMeta[menuKey]) formMeta[menuKey] = {};
@@ -1920,7 +2862,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. REPORT PREVIEW & GOOGLE DRIVE PDF EXPORT
+    // 11. REPORT PREVIEW & GOOGLE DRIVE PDF EXPORT
     // -------------------------------------------------------------------------
     function renderReportPreview() {
       const type   = document.getElementById('rep-type-select').value;
@@ -1974,7 +2916,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 9. CSV EXPORT (UTF-8 BOM FOR THAI EXCEL SUPPORT)
+    // 12. CSV EXPORT & MANAGE STUDENTS
     // -------------------------------------------------------------------------
     function downloadCSV(filename, rows) {
       const csvContent = '\uFEFF' + rows.map(row =>
@@ -2016,12 +2958,30 @@
       exportDashboardCSV();
     }
 
-    // -------------------------------------------------------------------------
-    // 10. MANAGE STUDENTS (ADD / DELETE / RESET SAMPLE)
-    // -------------------------------------------------------------------------
     function renderManageStudents() {
+      const badge = document.getElementById('roster-total-badge');
+      if (badge) badge.textContent = `${students.length} คน`;
+
+      const fGrade  = (document.getElementById('manage-filter-grade')?.value || '').trim();
+      const fTroop  = toArabicDigits(document.getElementById('manage-filter-troop')?.value || '').trim();
+      const fPatrol = toArabicDigits(document.getElementById('manage-filter-patrol')?.value || '').trim();
+      const qSearch = (document.getElementById('manage-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = students.filter(s => {
+        if (fGrade && s.grade !== fGrade) return false;
+        if (fTroop && String(s.troop) !== fTroop) return false;
+        if (fPatrol && String(s.patrol) !== fPatrol) return false;
+        if (qSearch && !s.name.toLowerCase().includes(qSearch) && !String(s.id).toLowerCase().includes(qSearch)) return false;
+        return true;
+      });
+
       const tbody = document.getElementById('manage-students-tbody');
-      tbody.innerHTML = students.map(s => `
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-6 text-slate-500">ไม่พบรายชื่อตามเงื่อนไขที่ค้นหา</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => `
         <tr class="hover:bg-sea-50">
           <td class="text-center">${s.no}</td>
           <td class="text-center font-mono">${s.id}</td>
@@ -2044,12 +3004,12 @@
       e.preventDefault();
       const newStu = {
         no: Number(document.getElementById('new-stu-no').value),
-        id: document.getElementById('new-stu-id').value.trim(),
+        id: toArabicDigits(document.getElementById('new-stu-id').value.trim()),
         name: document.getElementById('new-stu-name').value.trim(),
         grade: document.getElementById('new-stu-grade').value,
-        room: document.getElementById('new-stu-room').value.trim(),
-        patrol: document.getElementById('new-stu-patrol').value.trim(),
-        troop: document.getElementById('new-stu-troop').value.trim(),
+        room: toArabicDigits(document.getElementById('new-stu-room').value.trim()),
+        patrol: toArabicDigits(document.getElementById('new-stu-patrol').value.trim()),
+        troop: toArabicDigits(document.getElementById('new-stu-troop').value.trim()),
         leader: document.getElementById('new-stu-leader').value.trim()
       };
 
@@ -2093,7 +3053,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 11. TOAST NOTIFICATION SYSTEM
+    // 13. TOAST NOTIFICATION SYSTEM
     // -------------------------------------------------------------------------
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
