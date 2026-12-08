@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3 โรงเรียนจอมทอง</title>
+
+  <!-- Google Fonts: Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            sea: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 50%, #e0f2fe 100%);
+      min-height: 100vh;
+      color: #0f172a;
+    }
+
+    /* Official Document Table Styling */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #334155;
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+    .doc-table th {
+      background-color: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0ea5e9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0284c7;
+    }
+
+    /* Blank underline input for official forms */
+    .dotted-input {
+      border: none;
+      border-bottom: 1.5px dotted #0369a1;
+      background: transparent;
+      padding: 1px 6px;
+      color: #0c4a6e;
+      font-weight: 600;
+      outline: none;
+    }
+    .dotted-input:focus {
+      border-bottom: 2px solid #0d9488;
+      background-color: #f0fdfa;
+    }
+
+    /* Print Configuration (Landscape A4) */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .doc-table th,
+      .doc-table td {
+        border: 1px solid #000000 !important;
+        padding: 4px 5px !important;
+        font-size: 11.5px !important;
+      }
+      .doc-table th {
+        background-color: #e6f4f1 !important;
+        color: #000000 !important;
+      }
+      input, select {
+        border: none !important;
+        background: transparent !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+
+  <!-- Main Wrapper -->
+  <div>
+    <!-- Top Header Banner -->
+    <header class="bg-gradient-to-r from-sea-800 via-sea-700 to-ocean-700 text-white shadow-lg border-b-4 border-ocean-400 no-print">
+      <div class="max-w-7xl mx-auto px-4 py-5">
+        <div class="flex flex-col items-center text-center">
+          <!-- Centered Logo 150px -->
+          <div class="bg-white/95 p-2.5 rounded-2xl shadow-md mb-3 border border-sea-200">
+            <img
+              src="https://i.ibb.co/MySKSrDP/ctr.png"
+              alt="โลโก้โรงเรียนจอมทอง"
+              style="width: 150px; height: auto;"
+              class="mx-auto block object-contain"
+            />
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-ocean-100 text-xs sm:text-sm font-medium mb-1.5 border border-white/20">
+            <i class="fa-solid fa-campground text-ocean-300"></i>
+            <span>งานกิจกรรมพัฒนาผู้เรียน • ณ ค่ายลูกเสือชั่วคราวน้ำพุร้อนเทพพนม อำเภอแม่แจ่ม จังหวัดเชียงใหม่</span>
+          </div>
+
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide drop-shadow">
+            ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
+          </h1>
+          <p class="text-sea-100 text-sm sm:text-base mt-1 font-medium">
+            โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่
+          </p>
+
+          <!-- Connection & Sync Status Bar -->
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+              <span id="sync-status-text">พร้อมใช้งาน (LocalStorage + Google Cloud)</span>
+            </span>
+            <button onclick="syncWithGoogleCloud(true)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 transition cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>ซิงค์ข้อมูล Google Sheets</span>
+            </button>
+            <a id="open-sheet-link" href="#" target="_blank" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-500 hover:bg-ocean-400 text-white font-semibold transition">
+              <i class="fa-solid fa-table"></i>
+              <span>เปิดไฟล์ Google Sheets</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="bg-sea-900/60 backdrop-blur-md border-t border-white/15">
+        <div class="max-w-7xl mx-auto px-3 overflow-x-auto">
+          <div class="flex items-center justify-start md:justify-center gap-1.5 py-2 min-w-max">
+            <button onclick="switchMainTab('dashboard')" id="tab-btn-dashboard" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-white text-sea-800 shadow">
+              <i class="fa-solid fa-chart-pie text-ocean-600"></i>
+              <span>หน้า Dashboard ภาพรวมคะแนน</span>
+            </button>
+            <button onclick="switchMainTab('record')" id="tab-btn-record" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
+              <i class="fa-solid fa-clipboard-check text-ocean-300"></i>
+              <span>หน้าบันทึกกิจกรรมลูกเสือ</span>
+            </button>
+            <button onclick="switchMainTab('report')" id="tab-btn-report" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
+              <i class="fa-solid fa-print text-ocean-300"></i>
+              <span>หน้าพิมพ์รายงาน / ส่งออก</span>
+            </button>
+            <button onclick="switchMainTab('students')" id="tab-btn-students" class="nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15">
+              <i class="fa-solid fa-users-gear text-ocean-300"></i>
+              <span>จัดการข้อมูลลูกเสือ-เนตรนารี</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-6">
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: DASHBOARD ภาพรวมคะแนนลูกเสือ (เลขอราบิก)                        -->
+      <!-- ===================================================================== -->
+      <section id="view-dashboard" class="space-y-6">
+
+        <!-- KPI Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-sea-200 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sea-100 text-sea-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500">ลูกเสือ-เนตรนารีทั้งหมด</p>
+              <p class="text-2xl font-extrabold text-sea-800" id="kpi-total-students">0 คน</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-ocean-200 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-ocean-100 text-ocean-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500">หมู่ที่ผ่านเกณฑ์ (ผ)</p>
+              <p class="text-2xl font-extrabold text-ocean-700" id="kpi-pass-patrols">0 หมู่</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500">หมู่ที่ยังไม่ผ่านเกณฑ์ (มผ)</p>
+              <p class="text-2xl font-extrabold text-amber-700" id="kpi-fail-patrols">0 หมู่</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-cyan-200 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-slate-500">คะแนนเฉลี่ยรวมทุกหมู่</p>
+              <p class="text-2xl font-extrabold text-cyan-800" id="kpi-avg-score">0.0 คะแนน</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-sea-200 no-print">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 flex-1">
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-layer-group mr-1 text-ocean-600"></i>กรองระดับชั้น</label>
+                <select id="dash-filter-grade" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                  <option value="">ทุกชั้น (ม.1 - ม.3)</option>
+                  <option value="ม.1">ชั้น ม.1</option>
+                  <option value="ม.2">ชั้น ม.2</option>
+                  <option value="ม.3">ชั้น ม.3</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-flag mr-1 text-ocean-600"></i>กรองกอง</label>
+                <select id="dash-filter-troop" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                  <option value="">ทุกกอง</option>
+                  <option value="1">กอง 1</option>
+                  <option value="2">กอง 2</option>
+                  <option value="3">กอง 3</option>
+                  <option value="4">กอง 4</option>
+                  <option value="5">กอง 5</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-shield-halved mr-1 text-ocean-600"></i>กรองหมู่ที่</label>
+                <select id="dash-filter-patrol" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                  <option value="">ทุกหมู่</option>
+                  <option value="1">หมู่ที่ 1</option>
+                  <option value="2">หมู่ที่ 2</option>
+                  <option value="3">หมู่ที่ 3</option>
+                  <option value="4">หมู่ที่ 4</option>
+                  <option value="5">หมู่ที่ 5</option>
+                  <option value="6">หมู่ที่ 6</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-check-double mr-1 text-ocean-600"></i>ผลการประเมิน (ผ/มผ)</label>
+                <select id="dash-filter-status" onchange="renderDashboard()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium focus:outline-none focus:border-sea-500">
+                  <option value="">ทั้งหมด</option>
+                  <option value="ผ่าน">ผ่าน (ผ)</option>
+                  <option value="ไม่ผ่าน">ไม่ผ่าน (มผ)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sea-800 mb-1"><i class="fa-solid fa-magnifying-glass mr-1 text-ocean-600"></i>ค้นหาชื่อ / รหัสลูกเสือ</label>
+                <input type="text" id="dash-search-input" oninput="renderDashboard()" placeholder="พิมพ์ชื่อ หรือรหัส..." class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm focus:outline-none focus:border-sea-500" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="exportDashboardCSV()" class="px-3.5 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                <i class="fa-solid fa-file-csv"></i>
+                <span>ส่งออก CSV</span>
+              </button>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-sm font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                <i class="fa-solid fa-print"></i>
+                <span>พิมพ์ตารางสรุป</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Dashboard Summary Table (Arabic Numerals) -->
+        <div id="dashboard-print-area" class="bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-sea-200 print-container">
+          <!-- Centered Official Document Header -->
+          <div class="text-center space-y-1 mb-5">
+            <h2 class="text-lg sm:text-xl font-extrabold text-sea-900">
+              ตารางสรุปคะแนนกิจกรรมการเข้าค่ายพักแรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3
+            </h2>
+            <p class="text-base sm:text-lg font-bold text-slate-800">
+              ชั้นมัธยมศึกษาปีที่ 1-3 โรงเรียนจอมทอง จังหวัดเชียงใหม่
+            </p>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">
+              ระหว่างวันที่ 27-29 มกราคม 2570
+            </p>
+            <p class="text-sm sm:text-base font-semibold text-slate-700">
+              ณ ค่ายลูกเสือชั่วคราวน้ำพุร้อนเทพพนม อำเภอแม่แจ่ม จังหวัดเชียงใหม่
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="doc-table text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-24">ชั้น</th>
+                  <th rowspan="2" class="w-16">กอง</th>
+                  <th rowspan="2" class="w-20">หมู่ที่</th>
+                  <th colspan="8">วิชา/กิจกรรม (คะแนนเต็ม 100 คะแนน)</th>
+                  <th rowspan="2" class="w-28">ระดับคุณภาพ</th>
+                  <th rowspan="2" class="w-24">ผ/มผ</th>
+                </tr>
+                <tr>
+                  <th class="w-24">เดินทางไกล<br><span class="text-xs font-normal">(20)</span></th>
+                  <th class="w-24">ผจญภัย<br><span class="text-xs font-normal">(20)</span></th>
+                  <th class="w-24">ตรวจค่าย 1<br><span class="text-xs font-normal">(10)</span></th>
+                  <th class="w-24">ตรวจค่าย 2<br><span class="text-xs font-normal">(10)</span></th>
+                  <th class="w-24">สูทกรรม<br><span class="text-xs font-normal">(10)</span></th>
+                  <th class="w-24">รอบกองไฟ<br><span class="text-xs font-normal">(20)</span></th>
+                  <th class="w-24">บุกเบิก<br><span class="text-xs font-normal">(10)</span></th>
+                  <th class="w-24 bg-ocean-100 text-ocean-900">รวม<br><span class="text-xs font-normal">(100)</span></th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-summary-tbody">
+                <!-- Populated dynamically with Arabic numerals -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Legend & Signature Footer for Dashboard Print -->
+          <div class="mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-slate-600 gap-2">
+            <div>
+              <strong>เกณฑ์ระดับคุณภาพ:</strong>
+              80–100 = ดีเยี่ยม | 70–79 = ดี | 50–69 = พอใช้ | 0–49 = ปรับปรุง &nbsp;•&nbsp;
+              <strong>เกณฑ์การตัดสิน:</strong> คะแนนรวมตั้งแต่ 50 คะแนนขึ้นไป = <span class="text-emerald-700 font-bold">ผ่าน</span>, ต่ำกว่า 50 คะแนน = <span class="text-rose-700 font-bold">ไม่ผ่าน</span>
+            </div>
+            <div class="text-right font-medium">
+              *คำนวณจากคะแนนเฉลี่ยของสมาชิกในแต่ละหมู่ (ปัดทศนิยมเป็นจำนวนเต็ม)
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Table: Individual Student Breakdown when searching or inspecting -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200 no-print">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-extrabold text-sea-900 flex items-center gap-2">
+              <i class="fa-solid fa-user-check text-ocean-600"></i>
+              <span>ตารางตรวจสอบคะแนนรายบุคคล (กรองตามเงื่อนไขด้านบน)</span>
+            </h3>
+            <span class="text-xs text-slate-500" id="individual-count-label">แสดงทั้งหมด 0 คน</span>
+          </div>
+          <div class="overflow-x-auto max-h-96">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead class="sticky top-0 z-10">
+                <tr>
+                  <th>เลขที่</th>
+                  <th>รหัสประจำตัว</th>
+                  <th>ชื่อ - สกุล</th>
+                  <th>ชั้น/ห้อง</th>
+                  <th>กอง</th>
+                  <th>หมู่</th>
+                  <th>สถานะเข้าค่าย</th>
+                  <th>เดินทางไกล (20)</th>
+                  <th>ผจญภัย (20)</th>
+                  <th>ตรวจค่าย 1 (10)</th>
+                  <th>ตรวจค่าย 2 (10)</th>
+                  <th>สูทกรรม (10)</th>
+                  <th>รอบกองไฟ (20)</th>
+                  <th>บุกเบิก (10)</th>
+                  <th>รวม (100)</th>
+                  <th>ผล (ผ/มผ)</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-individual-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: RECORDING WORKSPACE (หน้าบันทึกกิจกรรมด้านซ้าย)                  -->
+      <!-- ===================================================================== -->
+      <section id="view-record" class="hidden">
+        <!-- Step 1-3: Target Group Filter Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-sea-200 mb-5 no-print">
+          <div class="flex items-center gap-2 text-sea-800 font-extrabold text-sm sm:text-base mb-3">
+            <span class="w-7 h-7 rounded-lg bg-sea-600 text-white flex items-center justify-center text-xs">1-3</span>
+            <span>เลือกกลุ่มเป้าหมายลูกเสือ-เนตรนารี ก่อนทำการบันทึกคะแนน</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">1. เลือกระดับชั้น (ม.1, 2, 3)</label>
+              <select id="rec-filter-grade" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
+                <option value="ม.1">ชั้นมัธยมศึกษาปีที่ 1 (ม.1)</option>
+                <option value="ม.2">ชั้นมัธยมศึกษาปีที่ 2 (ม.2)</option>
+                <option value="ม.3">ชั้นมัธยมศึกษาปีที่ 3 (ม.3)</option>
+                <option value="ALL">แสดงทุกชั้น (ทั้งหมด)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">2. เลือกกอง</label>
+              <select id="rec-filter-troop" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
+                <option value="1">กอง 1</option>
+                <option value="2">กอง 2</option>
+                <option value="ALL">ทุกกอง</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">3. เลือกหมู่</label>
+              <select id="rec-filter-patrol" onchange="onRecFilterChange()" class="w-full rounded-xl border-2 border-sea-200 bg-sea-50/40 px-3 py-2 text-sm font-bold text-sea-900 focus:border-ocean-500 focus:outline-none">
+                <option value="1">หมู่ 1</option>
+                <option value="2">หมู่ 2</option>
+                <option value="3">หมู่ 3</option>
+                <option value="4">หมู่ 4</option>
+                <option value="5">หมู่ 5</option>
+                <option value="ALL">ทุกหมู่</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">ค้นหาในรายการ</label>
+              <input type="text" id="rec-search-input" oninput="renderActivityWorkspace()" placeholder="ชื่อ-สกุล / รหัส..." class="w-full rounded-xl border border-sea-200 bg-white px-3 py-2 text-sm focus:border-ocean-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">ชื่อผู้กำกับผู้ประเมิน (กรอกอัตโนมัติทุกแถว)</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="global-supervisor-input" placeholder="ระบุชื่อ-สกุล ผกก." class="w-full rounded-xl border border-ocean-300 bg-ocean-50/50 px-3 py-2 text-sm font-medium focus:border-ocean-600 focus:outline-none" />
+                <button onclick="applyGlobalSupervisor()" title="คัดลอกชื่อผู้กำกับลงทุกแถว" class="px-3 py-2 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                  ใช้ทุกแถว
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Layout: Left Activity Menu + Right Recording Form -->
+        <div class="flex flex-col lg:flex-row gap-5 items-start">
+
+          <!-- Left Sidebar Menu (Step 4) -->
+          <aside class="w-full lg:w-72 shrink-0 bg-white rounded-2xl shadow-sm border border-sea-200 p-3 no-print">
+            <div class="flex items-center gap-2 px-3 py-2 border-b border-sea-100 mb-2">
+              <span class="w-6 h-6 rounded-md bg-ocean-600 text-white flex items-center justify-center text-xs font-bold">4</span>
+              <span class="font-extrabold text-sea-900 text-sm">เมนู กิจกรรมเข้าค่าย</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5" id="activity-menu-list">
+              <button onclick="selectActivityMenu('roster')" data-menu="roster" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-id-card-clip w-5 text-center"></i>
+                <span>ข้อมูลลูกเสือ-เนตรนารี</span>
+              </button>
+              <button onclick="selectActivityMenu('register')" data-menu="register" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-clipboard-user w-5 text-center"></i>
+                <span>ลงทะเบียนเข้าค่าย</span>
+              </button>
+              <button onclick="selectActivityMenu('hiking')" data-menu="hiking" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-person-hiking w-5 text-center"></i>
+                <span>เดินทางไกล (20)</span>
+              </button>
+              <button onclick="selectActivityMenu('camp1')" data-menu="camp1" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-tents w-5 text-center"></i>
+                <span>ชาวค่าย 1 (10)</span>
+              </button>
+              <button onclick="selectActivityMenu('cooking')" data-menu="cooking" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-fire-burner w-5 text-center"></i>
+                <span>สูทกรรม (10)</span>
+              </button>
+              <button onclick="selectActivityMenu('camp2')" data-menu="camp2" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-campground w-5 text-center"></i>
+                <span>ชาวค่าย 2 (10)</span>
+              </button>
+              <button onclick="selectActivityMenu('campfire')" data-menu="campfire" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-fire w-5 text-center"></i>
+                <span>รอบกองไฟ (20)</span>
+              </button>
+              <button onclick="selectActivityMenu('adventure')" data-menu="adventure" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-mountain-sun w-5 text-center"></i>
+                <span>ผจญภัย (20)</span>
+              </button>
+              <button onclick="selectActivityMenu('pioneering')" data-menu="pioneering" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-compass-drafting w-5 text-center"></i>
+                <span>บุกเบิก (10)</span>
+              </button>
+              <button onclick="selectActivityMenu('logistics')" data-menu="logistics" class="act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition">
+                <i class="fa-solid fa-boxes-packing w-5 text-center"></i>
+                <span>รับส่ง-สิ่งของ</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Panel: Active Form Container -->
+          <div class="flex-1 w-full bg-white rounded-2xl shadow-md border border-sea-200 p-4 sm:p-6 print-container" id="activity-form-panel">
+            <!-- Action Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-sea-100 no-print">
+              <div class="flex items-center gap-2">
+                <span id="active-group-badge" class="px-3 py-1 rounded-full bg-sea-100 text-sea-800 text-xs font-extrabold">
+                  กำลังแสดง: ม.1 • กอง 1 • หมู่ 1
+                </span>
+                <span id="active-student-count" class="text-xs text-slate-500 font-medium"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="fillMaxScoresForCurrent()" id="btn-fill-max" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>ให้คะแนนเต็มทั้งหมด</span>
+                </button>
+                <button onclick="exportCurrentFormCSV()" class="px-3 py-1.5 rounded-xl bg-ocean-100 hover:bg-ocean-200 text-ocean-800 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="fa-solid fa-file-csv"></i>
+                  <span>ส่งออก CSV</span>
+                </button>
+                <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="fa-solid fa-print"></i>
+                  <span>พิมพ์แนวนอน</span>
+                </button>
+                <button onclick="saveAllData(true)" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-sea-600 to-ocean-600 hover:from-sea-700 hover:to-ocean-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition cursor-pointer">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  <span>บันทึกข้อมูล</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Official Form Content -->
+            <div id="dynamic-form-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: PRINT REPORT & EXPORT CENTER (หน้าพิมพ์รายงาน/ส่งออก)            -->
+      <!-- ===================================================================== -->
+      <section id="view-report" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200 no-print">
+          <h2 class="text-lg font-extrabold text-sea-900 mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-file-export text-ocean-600"></i>
+            <span>ศูนย์พิมพ์รายงานราชการ (A4 แนวนอน) และส่งออกไฟล์ (Google Drive / PDF / CSV)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">
+            เลือกแบบฟอร์มที่ต้องการตรวจสอบความถูกต้อง ก่อนสั่งพิมพ์เป็นเอกสาร PDF หรือบันทึกสำรองข้อมูลลง Google Drive
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">เลือกแบบฟอร์มรายงาน</label>
+              <select id="rep-type-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-bold text-sea-900">
+                <option value="dashboard">ตารางสรุปคะแนนรวม 100 คะแนน (Dashboard)</option>
+                <option value="register">แบบลงทะเบียนเข้าค่ายพักแรม</option>
+                <option value="hiking">แบบบันทึกผลกิจกรรมการเดินทางไกล (20 คะแนน)</option>
+                <option value="camp1">แบบบันทึกกิจกรรมชาวค่าย (ครั้งที่ 1 - 10 คะแนน)</option>
+                <option value="cooking">แบบประเมินวิชาลูกเสือสูทกรรม (10 คะแนน)</option>
+                <option value="camp2">แบบบันทึกกิจกรรมชาวค่าย (ครั้งที่ 2 - 10 คะแนน)</option>
+                <option value="campfire">แบบบันทึกกิจกรรมรอบกองไฟ (20 คะแนน)</option>
+                <option value="adventure">แบบบันทึกผลกิจกรรมฐานผจญภัย (20 คะแนน)</option>
+                <option value="pioneering">แบบบันทึกผลกิจกรรมฐานบุกเบิก (10 คะแนน)</option>
+                <option value="logistics">แบบบันทึกผลรับส่ง-สิ่งของ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">ระดับชั้น</label>
+              <select id="rep-grade-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
+                <option value="ALL">ทุกชั้น (ม.1 - ม.3)</option>
+                <option value="ม.1">ม.1</option>
+                <option value="ม.2">ม.2</option>
+                <option value="ม.3">ม.3</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">กอง</label>
+              <select id="rep-troop-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
+                <option value="ALL">ทุกกอง</option>
+                <option value="1">กอง 1</option>
+                <option value="2">กอง 2</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sea-800 mb-1">หมู่</label>
+              <select id="rep-patrol-select" onchange="renderReportPreview()" class="w-full rounded-xl border border-sea-200 bg-sea-50/50 px-3 py-2 text-sm font-medium">
+                <option value="ALL">ทุกหมู่</option>
+                <option value="1">หมู่ 1</option>
+                <option value="2">หมู่ 2</option>
+                <option value="3">หมู่ 3</option>
+                <option value="4">หมู่ 4</option>
+                <option value="5">หมู่ 5</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sea-700 hover:bg-sea-800 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+              <i class="fa-solid fa-print"></i>
+              <span>พิมพ์รายงาน / บันทึกเป็น PDF (แนวนอน)</span>
+            </button>
+            <button onclick="exportReportToGoogleDrive()" class="px-4 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+              <i class="fa-brands fa-google-drive"></i>
+              <span>บันทึก PDF ลง Google Drive</span>
+            </button>
+            <button onclick="exportFullSystemCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-2 shadow cursor-pointer">
+              <i class="fa-solid fa-file-excel"></i>
+              <span>ส่งออกข้อมูลทั้งหมดเป็น CSV (Excel)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Preview Box -->
+        <div id="report-preview-container" class="bg-white rounded-2xl p-6 shadow-md border border-sea-200 print-container overflow-x-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 4: STUDENT ROSTER MANAGEMENT (จัดการรายชื่อลูกเสือ-เนตรนารี)       -->
+      <!-- ===================================================================== -->
+      <section id="view-students" class="hidden space-y-5 no-print">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sea-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-sea-900 flex items-center gap-2">
+                <i class="fa-solid fa-users-gear text-ocean-600"></i>
+                <span>ฐานข้อมูลรายชื่อลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่</span>
+              </h2>
+              <p class="text-xs text-slate-500">เพิ่ม แก้ไข หรือรีเซ็ตข้อมูลตัวอย่างสำหรับทดสอบระบบ</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="resetSampleData()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>โหลดข้อมูลตัวอย่างใหม่</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Student Form -->
+          <form onsubmit="addNewStudent(event)" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 bg-sea-50/70 p-3.5 rounded-xl border border-sea-200 mb-5">
+            <input type="number" id="new-stu-no" placeholder="เลขที่" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+            <input type="text" id="new-stu-id" placeholder="รหัสประจำตัว" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+            <input type="text" id="new-stu-name" placeholder="ชื่อ - สกุล" required class="col-span-2 rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+            <select id="new-stu-grade" class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white">
+              <option value="ม.1">ม.1</option>
+              <option value="ม.2">ม.2</option>
+              <option value="ม.3">ม.3</option>
+            </select>
+            <input type="text" id="new-stu-room" placeholder="ห้อง (เช่น 1)" required class="rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+            <div class="flex gap-1.5">
+              <input type="number" id="new-stu-patrol" placeholder="หมู่" min="1" max="10" required class="w-1/2 rounded-lg border border-sea-200 px-2 py-1.5 text-sm bg-white" />
+              <input type="number" id="new-stu-troop" placeholder="กอง" min="1" max="10" required class="w-1/2 rounded-lg border border-sea-200 px-2 py-1.5 text-sm bg-white" />
+            </div>
+            <div class="flex gap-1.5">
+              <input type="text" id="new-stu-leader" placeholder="ชื่อ ผกก." required class="w-full rounded-lg border border-sea-200 px-2.5 py-1.5 text-sm bg-white" />
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold shrink-0 cursor-pointer">
+                + เพิ่ม
+              </button>
+            </div>
+          </form>
+
+          <!-- Roster Table -->
+          <div class="overflow-x-auto">
+            <table class="doc-table text-sm">
+              <thead>
+                <tr>
+                  <th>เลขที่</th>
+                  <th>รหัสประจำตัวนักเรียน</th>
+                  <th>ชื่อ - สกุล</th>
+                  <th>ชั้น</th>
+                  <th>ห้อง</th>
+                  <th>หมู่</th>
+                  <th>กอง</th>
+                  <th>ผกก.</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="manage-students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-sea-900 text-sea-100 border-t-4 border-ocean-500 py-4 px-4 mt-10 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-compass text-ocean-400"></i>
+        <span>โรงเรียนจอมทอง อำเภอจอมทอง จังหวัดเชียงใหม่ • สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่</span>
+      </div>
+      <div class="font-bold text-ocean-200 tracking-wide">
+        พัฒนาโดย ครูปัง :: ประจักษ์  ศรีวิทะ &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (ARABIC NUMERALS)                          -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STATE & DEFAULT SAMPLE DATA (โรงเรียนจอมทอง ม.1 - ม.3)
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY_STUDENTS = 'ct_scout_students_v2';
+    const STORAGE_KEY_RECORDS  = 'ct_scout_records_v2';
+    const STORAGE_KEY_META     = 'ct_scout_meta_v2';
+
+    let currentMainTab = 'dashboard';
+    let currentActivityMenu = 'register';
+    let isGoogleAppsScript = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    const DEFAULT_STUDENTS = [
+      // ม.1 กอง 1 หมู่ 1
+      { no: 1, id: '69101', name: 'ด.ช.กิตติกวิน อินต๊ะวงศ์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 2, id: '69102', name: 'ด.ช.ณัฐดนัย คำมูล', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 3, id: '69103', name: 'ด.ช.ธนกฤต จันทร์ทิพย์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 4, id: '69104', name: 'ด.ช.ภานุพงศ์ วงศ์ใหญ่', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      // ม.1 กอง 1 หมู่ 2
+      { no: 5, id: '69105', name: 'ด.ญ.กัญญารัตน์ ศรีบุญเรือง', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
+      { no: 6, id: '69106', name: 'ด.ญ.พิมพ์ชนก แสงคำ', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
+      { no: 7, id: '69107', name: 'ด.ญ.วรัญญา ไชยชนะ', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
+      // ม.2 กอง 1 หมู่ 1
+      { no: 8, id: '68201', name: 'ด.ช.ชินกฤต มณีรัตน์', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 9, id: '68202', name: 'ด.ช.ปิยวัฒน์ สุขสำราญ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 10, id: '68203', name: 'ด.ช.ศุภกร ทองคำ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      // ม.2 กอง 1 หมู่ 2
+      { no: 11, id: '68204', name: 'ด.ญ.ณัฐณิชา แก้วมณี', grade: 'ม.2', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
+      { no: 12, id: '68205', name: 'ด.ญ.ธัญญารัตน์ อุปนันท์', grade: 'ม.2', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
+      // ม.3 กอง 1 หมู่ 1
+      { no: 13, id: '67301', name: 'นายพัชรพล สมบัติมาก', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 14, id: '67302', name: 'นายธีรภัทร บุญมา', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'ครูประจักษ์ ศรีวิทะ' },
+      { no: 15, id: '67303', name: 'น.ส.กมลชนก ไชยวงศ์', grade: 'ม.3', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
+      { no: 16, id: '67304', name: 'น.ส.ปนัดดา รัตนากร', grade: 'ม.3', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' }
+    ];
+
+    let students = [];
+    let records = {};
+    let formMeta = {
+      hiking:     { station: 'ฐานเดินทางไกลเส้นทางธรรมชาติบ่อน้ำพุร้อนเทพพนม' },
+      camp1:      { day: '27', month: 'มกราคม', year: '2570' },
+      cooking:    { day: '28', month: 'มกราคม', year: '2570' },
+      camp2:      { day: '28', month: 'มกราคม', year: '2570' },
+      campfire:   { day: '28', month: 'มกราคม', year: '2570' },
+      adventure:  { station: 'ฐานผจญภัยข้ามลำธารและไต่เชือก' },
+      pioneering: { station: 'ฐานบุกเบิกสร้างหอคอยและสะพานเชือก' },
+      logistics:  { station: 'จุดรับ-ส่งอุปกรณ์และสัมภาระประจำกอง' }
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. INITIALIZATION & STORAGE SYNC
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromLocalStorage();
+      if (isGoogleAppsScript) {
+        updateSyncBadge('กำลังเชื่อมต่อ Google Sheets...', 'amber');
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.status === 'success') {
+              if (res.students && res.students.length > 0) {
+                students = res.students;
+              } else {
+                google.script.run.syncStudentsToSheet(students);
+              }
+              if (res.records && Object.keys(res.records).length > 0) {
+                records = res.records;
+              }
+              if (res.meta && Object.keys(res.meta).length > 0) {
+                formMeta = { ...formMeta, ...res.meta };
+              }
+              saveToLocalStorage();
+              if (res.sheetUrl) {
+                const link = document.getElementById('open-sheet-link');
+                link.href = res.sheetUrl;
+                link.classList.remove('hidden');
+              }
+              updateSyncBadge('เชื่อมต่อ Google Sheets & Drive สำเร็จ', 'emerald');
+              refreshAllViews();
+            } else {
+              updateSyncBadge('โหมดออฟไลน์ (LocalStorage)', 'sky');
+            }
+          })
+          .withFailureHandler(() => {
+            updateSyncBadge('โหมดเบราว์เซอร์ (LocalStorage)', 'sky');
+          })
+          .getInitialData();
+      } else {
+        updateSyncBadge('โหมดเบราว์เซอร์ (บันทึกอัตโนมัติใน LocalStorage)', 'sky');
+      }
+
+      refreshAllViews();
+    });
+
+    function loadFromLocalStorage() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY_STUDENTS);
+        const r = localStorage.getItem(STORAGE_KEY_RECORDS);
+        const m = localStorage.getItem(STORAGE_KEY_META);
+
+        students = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+        records  = r ? JSON.parse(r) : createDefaultSampleRecords(students);
+        if (m) formMeta = { ...formMeta, ...JSON.parse(m) };
+
+        if (!s) saveToLocalStorage();
+      } catch (e) {
+        students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+        records  = createDefaultSampleRecords(students);
+      }
+    }
+
+    function createDefaultSampleRecords(stuList) {
+      const init = {};
+      stuList.forEach((s, idx) => {
+        const high = idx % 4 !== 3;
+        init[s.id] = {
+          attendance: 'เข้าร่วมกิจกรรม',
+          // เดินทางไกล เต็ม 20 (8 + 6 + 6)
+          hiking:     { c1: high ? 8 : 3, c2: high ? 5 : 3, c3: high ? 6 : 3, sup: s.leader },
+          // ชาวค่าย 1 เต็ม 10 (3 + 2 + 2 + 3)
+          camp1:      { c1: high ? 3 : 2, c2: high ? 2 : 1, c3: high ? 2 : 1, c4: high ? 3 : 1, sup: s.leader },
+          // สูทกรรม เต็ม 10 (3 + 2 + 3 + 2)
+          cooking:    { c1: high ? 3 : 2, c2: high ? 2 : 1, c3: high ? 3 : 1, c4: high ? 2 : 1, sup: s.leader },
+          // ชาวค่าย 2 เต็ม 10 (3 + 2 + 2 + 3)
+          camp2:      { c1: high ? 3 : 2, c2: high ? 2 : 1, c3: high ? 2 : 1, c4: high ? 3 : 1, sup: s.leader },
+          // รอบกองไฟ เต็ม 20 (8 + 6 + 6)
+          campfire:   { c1: high ? 8 : 3, c2: high ? 6 : 3, c3: high ? 5 : 3, sup: s.leader },
+          // ผจญภัย เต็ม 20 (10 + 5 + 5)
+          adventure:  { c1: high ? 9 : 4, c2: high ? 5 : 2, c3: high ? 5 : 2, sup: s.leader },
+          // บุกเบิก เต็ม 10 (4 + 3 + 3)
+          pioneering: { c1: high ? 4 : 2, c2: high ? 3 : 1, c3: high ? 3 : 1, sup: s.leader },
+          // รับส่ง-สิ่งของ
+          logistics:  { status: 'received', sup: s.leader }
+        };
+      });
+      return init;
+    }
+
+    function saveToLocalStorage() {
+      localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(students));
+      localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
+      localStorage.setItem(STORAGE_KEY_META, JSON.stringify(formMeta));
+    }
+
+    function saveAllData(showNotification = false) {
+      saveToLocalStorage();
+      if (isGoogleAppsScript) {
+        syncWithGoogleCloud(showNotification);
+      } else if (showNotification) {
+        showToast('บันทึกข้อมูลลงหน่วยความจำเบราว์เซอร์เรียบร้อยแล้ว', 'success');
+      }
+      renderDashboard();
+    }
+
+    function syncWithGoogleCloud(notify = true) {
+      saveToLocalStorage();
+      if (!isGoogleAppsScript) {
+        if (notify) showToast('บันทึกข้อมูลใน LocalStorage เรียบร้อย (พร้อมซิงค์เมื่ออัปโหลดขึ้น Google Apps Script)', 'info');
+        return;
+      }
+      updateSyncBadge('กำลังซิงค์ข้อมูลขึ้น Google Sheets...', 'amber');
+      google.script.run
+        .withSuccessHandler((res) => {
+          updateSyncBadge('ซิงค์ Google Sheets ล่าสุดแล้ว', 'emerald');
+          if (res && res.sheetUrl) {
+            const link = document.getElementById('open-sheet-link');
+            link.href = res.sheetUrl;
+            link.classList.remove('hidden');
+          }
+          if (notify) showToast('บันทึกและซิงค์ข้อมูลขึ้น Google Sheets สำเร็จ!', 'success');
+        })
+        .withFailureHandler((err) => {
+          updateSyncBadge('ซิงค์ไม่สำเร็จ (บันทึกในเครื่องแล้ว)', 'rose');
+          if (notify) showToast('เกิดข้อผิดพลาดในการซิงค์: ' + err.message, 'error');
+        })
+        .syncRecordsToSheet(records, formMeta);
+    }
+
+    function updateSyncBadge(text, color) {
+      const elText = document.getElementById('sync-status-text');
+      if (elText) elText.textContent = text;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. DIRECT SCORING HELPERS (ARABIC NUMERALS, SUM = 100)
+    // -------------------------------------------------------------------------
+    function getStudentRecord(sid) {
+      if (!records[sid]) {
+        const stu = students.find(x => x.id === sid);
+        const defLeader = stu ? stu.leader : '';
+        records[sid] = {
+          attendance: 'เข้าร่วมกิจกรรม',
+          hiking:     { c1: 0, c2: 0, c3: 0, sup: defLeader },
+          camp1:      { c1: 0, c2: 0, c3: 0, c4: 0, sup: defLeader },
+          cooking:    { c1: 0, c2: 0, c3: 0, c4: 0, sup: defLeader },
+          camp2:      { c1: 0, c2: 0, c3: 0, c4: 0, sup: defLeader },
+          campfire:   { c1: 0, c2: 0, c3: 0, sup: defLeader },
+          adventure:  { c1: 0, c2: 0, c3: 0, sup: defLeader },
+          pioneering: { c1: 0, c2: 0, c3: 0, sup: defLeader },
+          logistics:  { status: 'pending', sup: defLeader }
+        };
+      }
+      return records[sid];
+    }
+
+    /**
+     * คำนวณคะแนนรวม 100 คะแนน:
+     * เดินทางไกล (20) + ผจญภัย (20) + ตรวจค่าย 1 (10) + ตรวจค่าย 2 (10)
+     * + สูทกรรม (10) + รอบกองไฟ (20) + บุกเบิก (10) = 100 คะแนน
+     */
+    function calculateStudentScores100(sid) {
+      const r = getStudentRecord(sid);
+
+      const hiking20     = (Number(r.hiking?.c1)||0) + (Number(r.hiking?.c2)||0) + (Number(r.hiking?.c3)||0);
+      const adventure20  = (Number(r.adventure?.c1)||0) + (Number(r.adventure?.c2)||0) + (Number(r.adventure?.c3)||0);
+      const camp1_10     = (Number(r.camp1?.c1)||0) + (Number(r.camp1?.c2)||0) + (Number(r.camp1?.c3)||0) + (Number(r.camp1?.c4)||0);
+      const camp2_10     = (Number(r.camp2?.c1)||0) + (Number(r.camp2?.c2)||0) + (Number(r.camp2?.c3)||0) + (Number(r.camp2?.c4)||0);
+      const cooking10    = (Number(r.cooking?.c1)||0) + (Number(r.cooking?.c2)||0) + (Number(r.cooking?.c3)||0) + (Number(r.cooking?.c4)||0);
+      const campfire20   = (Number(r.campfire?.c1)||0) + (Number(r.campfire?.c2)||0) + (Number(r.campfire?.c3)||0);
+      const pioneering10 = (Number(r.pioneering?.c1)||0) + (Number(r.pioneering?.c2)||0) + (Number(r.pioneering?.c3)||0);
+
+      const total100 = hiking20 + adventure20 + camp1_10 + camp2_10 + cooking10 + campfire20 + pioneering10;
+      const quality  = getQualityLabel(total100);
+      const passFail = total100 >= 50 ? 'ผ่าน' : 'ไม่ผ่าน';
+
+      return {
+        hiking: hiking20,
+        adventure: adventure20,
+        camp1: camp1_10,
+        camp2: camp2_10,
+        cooking: cooking10,
+        campfire: campfire20,
+        pioneering: pioneering10,
+        total: total100,
+        quality,
+        passFail
+      };
+    }
+
+    function getQualityLabel(score) {
+      if (score >= 80) return 'ดีเยี่ยม';
+      if (score >= 70) return 'ดี';
+      if (score >= 50) return 'พอใช้';
+      return 'ปรับปรุง';
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. NAVIGATION TABS
+    // -------------------------------------------------------------------------
+    function switchMainTab(tabName) {
+      currentMainTab = tabName;
+      ['dashboard', 'record', 'report', 'students'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn  = document.getElementById('tab-btn-' + t);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.className = 'nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition bg-white text-sea-800 shadow';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'nav-tab-btn px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition text-sea-100 hover:bg-white/15';
+        }
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'record') renderActivityWorkspace();
+      if (tabName === 'report') renderReportPreview();
+      if (tabName === 'students') renderManageStudents();
+    }
+
+    function refreshAllViews() {
+      renderDashboard();
+      renderActivityWorkspace();
+      renderReportPreview();
+      renderManageStudents();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. DASHBOARD RENDERING (ARABIC NUMERALS SUMMARY + INDIVIDUAL)
+    // -------------------------------------------------------------------------
+    function renderDashboard() {
+      const fGrade  = document.getElementById('dash-filter-grade').value;
+      const fTroop  = document.getElementById('dash-filter-troop').value;
+      const fPatrol = document.getElementById('dash-filter-patrol').value;
+      const fStatus = document.getElementById('dash-filter-status').value;
+      const qSearch = document.getElementById('dash-search-input').value.trim().toLowerCase();
+
+      const filteredStudents = students.filter(s => {
+        if (fGrade && s.grade !== fGrade) return false;
+        if (fTroop && String(s.troop) !== fTroop) return false;
+        if (fPatrol && String(s.patrol) !== fPatrol) return false;
+        if (qSearch && !s.name.toLowerCase().includes(qSearch) && !String(s.id).toLowerCase().includes(qSearch)) return false;
+        if (fStatus) {
+          const sc = calculateStudentScores100(s.id);
+          if (sc.passFail !== fStatus) return false;
+        }
+        return true;
+      });
+
+      const patrolMap = {};
+      filteredStudents.forEach(s => {
+        const key = `${s.grade}|${s.troop}|${s.patrol}`;
+        if (!patrolMap[key]) {
+          patrolMap[key] = {
+            grade: s.grade,
+            troop: s.troop,
+            patrol: s.patrol,
+            count: 0,
+            hiking: 0, adventure: 0, camp1: 0, camp2: 0,
+            cooking: 0, campfire: 0, pioneering: 0, total: 0
+          };
+        }
+        const sc = calculateStudentScores100(s.id);
+        patrolMap[key].count++;
+        patrolMap[key].hiking     += sc.hiking;
+        patrolMap[key].adventure  += sc.adventure;
+        patrolMap[key].camp1      += sc.camp1;
+        patrolMap[key].camp2      += sc.camp2;
+        patrolMap[key].cooking    += sc.cooking;
+        patrolMap[key].campfire   += sc.campfire;
+        patrolMap[key].pioneering += sc.pioneering;
+        patrolMap[key].total      += sc.total;
+      });
+
+      const patrolRows = Object.values(patrolMap).sort((a, b) => {
+        return a.grade.localeCompare(b.grade) || Number(a.troop) - Number(b.troop) || Number(a.patrol) - Number(b.patrol);
+      });
+
+      const tbody = document.getElementById('dashboard-summary-tbody');
+      let passPatrolCount = 0;
+      let failPatrolCount = 0;
+      let grandAvgSum = 0;
+
+      if (patrolRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" class="text-center py-8 text-slate-500 font-medium">ไม่พบข้อมูลตามเงื่อนไขที่ค้นหา</td></tr>`;
+      } else {
+        tbody.innerHTML = patrolRows.map(p => {
+          const avgHiking     = Math.round(p.hiking / p.count);
+          const avgAdventure  = Math.round(p.adventure / p.count);
+          const avgCamp1      = Math.round(p.camp1 / p.count);
+          const avgCamp2      = Math.round(p.camp2 / p.count);
+          const avgCooking    = Math.round(p.cooking / p.count);
+          const avgCampfire   = Math.round(p.campfire / p.count);
+          const avgPioneering = Math.round(p.pioneering / p.count);
+          const avgTotal      = avgHiking + avgAdventure + avgCamp1 + avgCamp2 + avgCooking + avgCampfire + avgPioneering;
+
+          const quality = getQualityLabel(avgTotal);
+          const passFail = avgTotal >= 50 ? 'ผ่าน' : 'ไม่ผ่าน';
+
+          if (passFail === 'ผ่าน') passPatrolCount++; else failPatrolCount++;
+          grandAvgSum += avgTotal;
+
+          const badgeClass = passFail === 'ผ่าน'
+            ? 'text-emerald-700 font-extrabold'
+            : 'text-rose-700 font-extrabold';
+
+          return `
+            <tr class="hover:bg-sea-50/70 transition">
+              <td class="text-center font-bold">ชั้น ${p.grade}</td>
+              <td class="text-center font-semibold">${p.troop}</td>
+              <td class="text-center font-semibold">${p.patrol}</td>
+              <td class="text-center">${avgHiking}</td>
+              <td class="text-center">${avgAdventure}</td>
+              <td class="text-center">${avgCamp1}</td>
+              <td class="text-center">${avgCamp2}</td>
+              <td class="text-center">${avgCooking}</td>
+              <td class="text-center">${avgCampfire}</td>
+              <td class="text-center">${avgPioneering}</td>
+              <td class="text-center font-extrabold bg-ocean-50/60 text-sea-900">${avgTotal}</td>
+              <td class="text-center font-bold">${quality}</td>
+              <td class="text-center ${badgeClass}">${passFail}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('kpi-total-students').textContent = `${filteredStudents.length} คน`;
+      document.getElementById('kpi-pass-patrols').textContent   = `${passPatrolCount} หมู่`;
+      document.getElementById('kpi-fail-patrols').textContent   = `${failPatrolCount} หมู่`;
+      const overallAvg = patrolRows.length > 0 ? (grandAvgSum / patrolRows.length).toFixed(1) : '0.0';
+      document.getElementById('kpi-avg-score').textContent      = `${overallAvg} คะแนน`;
+
+      const indBody = document.getElementById('dashboard-individual-tbody');
+      document.getElementById('individual-count-label').textContent = `แสดงทั้งหมด ${filteredStudents.length} คน`;
+
+      indBody.innerHTML = filteredStudents.map(s => {
+        const r = getStudentRecord(s.id);
+        const sc = calculateStudentScores100(s.id);
+        const attBadge = r.attendance === 'เข้าร่วมกิจกรรม'
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">เข้าร่วมกิจกรรม</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">${r.attendance}</span>`;
+
+        return `
+          <tr class="hover:bg-sea-50">
+            <td class="text-center">${s.no}</td>
+            <td class="text-center font-mono">${s.id}</td>
+            <td class="text-left font-medium">${s.name}</td>
+            <td class="text-center">${s.grade}/${s.room}</td>
+            <td class="text-center">${s.troop}</td>
+            <td class="text-center">${s.patrol}</td>
+            <td class="text-center">${attBadge}</td>
+            <td class="text-center">${sc.hiking}</td>
+            <td class="text-center">${sc.adventure}</td>
+            <td class="text-center">${sc.camp1}</td>
+            <td class="text-center">${sc.camp2}</td>
+            <td class="text-center">${sc.cooking}</td>
+            <td class="text-center">${sc.campfire}</td>
+            <td class="text-center">${sc.pioneering}</td>
+            <td class="text-center font-extrabold bg-ocean-50">${sc.total}</td>
+            <td class="text-center font-bold ${sc.passFail === 'ผ่าน' ? 'text-emerald-700' : 'text-rose-700'}">${sc.passFail}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. RECORDING WORKSPACE (LEFT MENU & OFFICIAL LANDSCAPE FORMS)
+    // -------------------------------------------------------------------------
+    function onRecFilterChange() {
+      renderActivityWorkspace();
+    }
+
+    function selectActivityMenu(menuKey) {
+      currentActivityMenu = menuKey;
+      renderActivityWorkspace();
+    }
+
+    function getFilteredRecordingStudents() {
+      const g = document.getElementById('rec-filter-grade').value;
+      const t = document.getElementById('rec-filter-troop').value;
+      const p = document.getElementById('rec-filter-patrol').value;
+      const q = document.getElementById('rec-search-input').value.trim().toLowerCase();
+
+      return students.filter(s => {
+        if (g !== 'ALL' && s.grade !== g) return false;
+        if (t !== 'ALL' && String(s.troop) !== t) return false;
+        if (p !== 'ALL' && String(s.patrol) !== p) return false;
+        if (q && !s.name.toLowerCase().includes(q) && !String(s.id).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderActivityWorkspace() {
+      document.querySelectorAll('.act-menu-btn').forEach(btn => {
+        if (btn.dataset.menu === currentActivityMenu) {
+          btn.className = 'act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition bg-gradient-to-r from-sea-600 to-ocean-600 text-white shadow';
+        } else {
+          btn.className = 'act-menu-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2.5 transition text-slate-700 hover:bg-sea-50 hover:text-sea-800';
+        }
+      });
+
+      const g = document.getElementById('rec-filter-grade').value;
+      const t = document.getElementById('rec-filter-troop').value;
+      const p = document.getElementById('rec-filter-patrol').value;
+      const list = getFilteredRecordingStudents();
+
+      document.getElementById('active-group-badge').textContent =
+        `กำลังแสดง: ${g === 'ALL' ? 'ทุกชั้น' : g} • ${t === 'ALL' ? 'ทุกกอง' : 'กอง ' + t} • ${p === 'ALL' ? 'ทุกหมู่' : 'หมู่ ' + p}`;
+      document.getElementById('active-student-count').textContent = `(จำนวน ${list.length} คน)`;
+
+      const btnFillMax = document.getElementById('btn-fill-max');
+      const scoredMenus = ['hiking', 'camp1', 'cooking', 'camp2', 'campfire', 'adventure', 'pioneering'];
+      btnFillMax.style.display = scoredMenus.includes(currentActivityMenu) ? 'inline-flex' : 'none';
+
+      const container = document.getElementById('dynamic-form-content');
+      container.innerHTML = buildFormHTML(currentActivityMenu, list);
+    }
+
+    function buildFormHTML(menuKey, list) {
+      if (list.length === 0) {
+        return `
+          <div class="text-center py-12 text-slate-500">
+            <i class="fa-solid fa-folder-open text-4xl text-sea-300 mb-3 block"></i>
+            <p class="font-bold text-base">ไม่พบรายชื่อลูกเสือ-เนตรนารีในระดับชั้น / กอง / หมู่ที่เลือก</p>
+            <p class="text-xs mt-1">ลองเปลี่ยนตัวกรองด้านบน หรือเพิ่มรายชื่อในแท็บ "จัดการข้อมูลลูกเสือ-เนตรนารี"</p>
+          </div>
+        `;
+      }
+
+      // 0. ข้อมูลลูกเสือ-เนตรนารีพื้นฐาน
+      if (menuKey === 'roster') {
+        return `
+          <div class="text-center mb-4">
+            <h3 class="text-lg font-extrabold text-sea-900">ข้อมูลลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่</h3>
+            <p class="text-xs text-slate-600">โรงเรียนจอมทอง จังหวัดเชียงใหม่</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="doc-table text-sm">
+              <thead>
+                <tr>
+                  <th>เลขที่</th>
+                  <th>รหัสประจำตัวนักเรียน</th>
+                  <th>ชื่อ - สกุล</th>
+                  <th>ชั้น</th>
+                  <th>ห้อง</th>
+                  <th>หมู่</th>
+                  <th>กอง</th>
+                  <th>ผกก.</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => `
+                  <tr class="hover:bg-sea-50">
+                    <td class="text-center">${s.no}</td>
+                    <td class="text-center font-mono">${s.id}</td>
+                    <td class="text-left font-medium">${s.name}</td>
+                    <td class="text-center">${s.grade}</td>
+                    <td class="text-center">${s.room}</td>
+                    <td class="text-center">${s.patrol}</td>
+                    <td class="text-center">${s.troop}</td>
+                    <td class="text-left">${s.leader}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // 1. ลงทะเบียนเข้าค่าย
+      if (menuKey === 'register') {
+        return `
+          <div class="text-center mb-4">
+            <h3 class="text-lg font-extrabold text-sea-900">แบบลงทะเบียนเข้าค่ายพักแรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่</h3>
+            <p class="text-xs text-slate-600">ณ ค่ายลูกเสือชั่วคราวน้ำพุร้อนเทพพนม อำเภอแม่แจ่ม จังหวัดเชียงใหม่</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="doc-table text-sm">
+              <thead>
+                <tr>
+                  <th>เลขที่</th>
+                  <th>รหัสประจำตัวนักเรียน</th>
+                  <th>ชื่อ - สกุล</th>
+                  <th>ชั้น</th>
+                  <th>ห้อง</th>
+                  <th>หมู่</th>
+                  <th>กอง</th>
+                  <th>สถานะการเข้าร่วมกิจกรรม</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const r = getStudentRecord(s.id);
+                  const st = r.attendance || 'เข้าร่วมกิจกรรม';
+                  const selectBg = st === 'เข้าร่วมกิจกรรม'
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                    : (st === 'ลาป่วย' ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-rose-50 text-rose-800 border-rose-300');
+                  return `
+                    <tr class="hover:bg-sea-50">
+                      <td class="text-center">${s.no}</td>
+                      <td class="text-center font-mono">${s.id}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.room}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">
+                        <select onchange="updateAttendance('${s.id}', this.value)" class="rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-bold ${selectBg}">
+                          <option value="เข้าร่วมกิจกรรม" ${st === 'เข้าร่วมกิจกรรม' ? 'selected' : ''}>เข้าร่วมกิจกรรม</option>
+                          <option value="ขาด" ${st === 'ขาด' ? 'selected' : ''}>ขาด</option>
+                          <option value="ลาป่วย" ${st === 'ลาป่วย' ? 'selected' : ''}>ลาป่วย</option>
+                        </select>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // 2. เดินทางไกล (รวม 20 คะแนน: 8 + 6 + 6 | ผ่าน 10-20, ไม่ผ่าน 0-9)
+      if (menuKey === 'hiking') {
+        const meta = formMeta.hiking || {};
+        return `
+          ${renderOfficialFormHeader('แบบบันทึกผลกิจกรรมการเดินทางไกล', 'station', meta.station, 'hiking')}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[170px]">ชื่อ - สกุล</th>
+                  <th class="w-24">1.ระบบหมู่<br><span class="font-normal text-xs">(8 คะแนน)</span></th>
+                  <th class="w-24">2.ระเบียบวินัย<br><span class="font-normal text-xs">(6 คะแนน)</span></th>
+                  <th class="w-24">3.ตรงต่อเวลา<br><span class="font-normal text-xs">(6 คะแนน)</span></th>
+                  <th colspan="3" class="bg-ocean-100">ผลการประเมิน (รวม 20 คะแนน)</th>
+                  <th rowspan="2" class="min-w-[150px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th>เต็ม 8</th>
+                  <th>เต็ม 6</th>
+                  <th>เต็ม 6</th>
+                  <th class="w-16 bg-ocean-50">รวม</th>
+                  <th class="w-20 bg-emerald-50 text-emerald-900">ผ่าน (10-20)</th>
+                  <th class="w-20 bg-rose-50 text-rose-900">ไม่ผ่าน (0-9)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id).hiking || { c1: 0, c2: 0, c3: 0, sup: s.leader };
+                  const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0);
+                  const isPass = sum >= 10;
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${scoreInput('hiking', s.id, 'c1', d.c1, 8)}</td>
+                      <td class="text-center">${scoreInput('hiking', s.id, 'c2', d.c2, 6)}</td>
+                      <td class="text-center">${scoreInput('hiking', s.id, 'c3', d.c3, 6)}</td>
+                      <td class="text-center font-extrabold bg-ocean-50/50" id="sum-hiking-${s.id}">${sum}</td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="pass-hiking-${s.id}">${isPass ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="fail-hiking-${s.id}">${!isPass ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput('hiking', s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 text-xs text-slate-700">
+            <p class="font-bold">*การประเมินตัวชี้วัดทุกข้อ ให้เป็นดุลพินิจของผู้กำกับลูกเสือ</p>
+          </div>
+        `;
+      }
+
+      // 3 & 5. ชาวค่าย 1 และ ชาวค่าย 2 (รวม 10 คะแนน: 3 + 2 + 2 + 3 | ผ่าน 5-10, ไม่ผ่าน 0-4)
+      if (menuKey === 'camp1' || menuKey === 'camp2') {
+        const meta = formMeta[menuKey] || {};
+        return `
+          ${renderOfficialFormHeader('แบบบันทึกกิจกรรมชาวค่าย', 'date', meta, menuKey)}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[165px]">ชื่อ - สกุล</th>
+                  <th class="w-20">1.เครื่องแต่งกาย<br><span class="font-normal text-xs">(3 คะแนน)</span></th>
+                  <th class="w-20">2.ที่พัก 5 ส.<br><span class="font-normal text-xs">(2 คะแนน)</span></th>
+                  <th class="w-20">3.สุขอนามัย<br><span class="font-normal text-xs">(2 คะแนน)</span></th>
+                  <th class="w-20">4.บทบาทผู้นำ<br><span class="font-normal text-xs">(3 คะแนน)</span></th>
+                  <th colspan="3" class="bg-ocean-100">ผลการประเมิน (รวม 10 คะแนน)</th>
+                  <th rowspan="2" class="min-w-[145px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th>เต็ม 3</th>
+                  <th>เต็ม 2</th>
+                  <th>เต็ม 2</th>
+                  <th>เต็ม 3</th>
+                  <th class="w-14 bg-ocean-50">รวม</th>
+                  <th class="w-20 bg-emerald-50 text-emerald-900">ผ่าน (5-10)</th>
+                  <th class="w-20 bg-rose-50 text-rose-900">ไม่ผ่าน (0-4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id)[menuKey] || { c1: 0, c2: 0, c3: 0, c4: 0, sup: s.leader };
+                  const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0) + (Number(d.c4)||0);
+                  const isPass = sum >= 5;
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${scoreInput(menuKey, s.id, 'c1', d.c1, 3)}</td>
+                      <td class="text-center">${scoreInput(menuKey, s.id, 'c2', d.c2, 2)}</td>
+                      <td class="text-center">${scoreInput(menuKey, s.id, 'c3', d.c3, 2)}</td>
+                      <td class="text-center">${scoreInput(menuKey, s.id, 'c4', d.c4, 3)}</td>
+                      <td class="text-center font-extrabold bg-ocean-50/50" id="sum-${menuKey}-${s.id}">${sum}</td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="pass-${menuKey}-${s.id}">${isPass ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="fail-${menuKey}-${s.id}">${!isPass ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput(menuKey, s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 text-xs text-slate-700 space-y-0.5 leading-relaxed">
+            <p class="font-bold">*อ้างอิง**การประเมินตัวชี้วัดทุกข้อ ให้เป็นดุลพินิจของผู้กำกับลูกเสือ</p>
+            <p><strong>หมายเหตุ</strong> &nbsp;&nbsp;1. เครื่องแต่งกาย ถูกต้องครบถ้วนมีวินัย และความเป็นระเบียบเรียบร้อยของเครื่องแบบ</p>
+            <p class="pl-12">2. ที่พัก มีความมั่นคงแข็งแรง ปลอดภัยพร้อมใช้งาน</p>
+            <p class="pl-12">3. สุขอนามัย เครื่องครัว หลุมเปียก หลุมแห้ง จุดรับประทานอาหารถูกลักษณะ</p>
+            <p class="pl-12">4. บทบาทผู้นำ และผู้ตาม กระบวนการกลุ่ม การวางแผนและความร่วมมือ</p>
+          </div>
+        `;
+      }
+
+      // 4. สูทกรรม (รวม 10 คะแนน: 3 + 2 + 3 + 2 | ผ่าน 5-10, ไม่ผ่าน 0-4)
+      if (menuKey === 'cooking') {
+        const meta = formMeta.cooking || {};
+        return `
+          ${renderOfficialFormHeader('แบบประเมินวิชาลูกเสือสูทกรรม', 'date', meta, 'cooking')}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[165px]">ชื่อ - สกุล</th>
+                  <th class="w-20">1.รสชาติ<br><span class="font-normal text-xs">(3 คะแนน)</span></th>
+                  <th class="w-20">2.สะอาดถูกหลัก<br><span class="font-normal text-xs">(2 คะแนน)</span></th>
+                  <th class="w-20">3.มีการวางแผน<br><span class="font-normal text-xs">(3 คะแนน)</span></th>
+                  <th class="w-20">4.มีคุณค่า<br><span class="font-normal text-xs">(2 คะแนน)</span></th>
+                  <th colspan="3" class="bg-ocean-100">ผลการประเมิน (รวม 10 คะแนน)</th>
+                  <th rowspan="2" class="min-w-[145px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th>เต็ม 3</th>
+                  <th>เต็ม 2</th>
+                  <th>เต็ม 3</th>
+                  <th>เต็ม 2</th>
+                  <th class="w-14 bg-ocean-50">รวม</th>
+                  <th class="w-20 bg-emerald-50 text-emerald-900">ผ่าน (5-10)</th>
+                  <th class="w-20 bg-rose-50 text-rose-900">ไม่ผ่าน (0-4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id).cooking || { c1: 0, c2: 0, c3: 0, c4: 0, sup: s.leader };
+                  const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0) + (Number(d.c4)||0);
+                  const isPass = sum >= 5;
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${scoreInput('cooking', s.id, 'c1', d.c1, 3)}</td>
+                      <td class="text-center">${scoreInput('cooking', s.id, 'c2', d.c2, 2)}</td>
+                      <td class="text-center">${scoreInput('cooking', s.id, 'c3', d.c3, 3)}</td>
+                      <td class="text-center">${scoreInput('cooking', s.id, 'c4', d.c4, 2)}</td>
+                      <td class="text-center font-extrabold bg-ocean-50/50" id="sum-cooking-${s.id}">${sum}</td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="pass-cooking-${s.id}">${isPass ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="fail-cooking-${s.id}">${!isPass ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput('cooking', s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 text-xs text-slate-700 space-y-0.5 leading-relaxed">
+            <p class="font-bold">*การประเมินตัวชี้วัดทุกข้อ ให้เป็นดุลพินิจของผู้กำกับลูกเสือ</p>
+            <p><strong>หมายเหตุ</strong> &nbsp;&nbsp;1. รสชาติ อร่อย</p>
+            <p class="pl-12">2. สะอาดถูกหลักอนามัย สีสันน่ารับประทาน</p>
+            <p class="pl-12">3. วิธีการประกอบอาหาร ตรงต่อเวลา การวางแผน กระบวนการกลุ่ม</p>
+            <p class="pl-12">4. มีคุณค่าทางโภชนาการ</p>
+          </div>
+        `;
+      }
+
+      // 6. รอบกองไฟ (รวม 20 คะแนน: 8 + 6 + 6 | ผ่าน 10-20, ไม่ผ่าน 0-9)
+      if (menuKey === 'campfire') {
+        const meta = formMeta.campfire || {};
+        return `
+          ${renderOfficialFormHeader('แบบบันทึกกิจกรรมรอบกองไฟ', 'date', meta, 'campfire')}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[170px]">ชื่อ - สกุล</th>
+                  <th class="w-24">1.มีความคิดสร้างสรรค์<br><span class="font-normal text-xs">(8 คะแนน)</span></th>
+                  <th class="w-24">2.มีเนื้อหาคติ ข้อคิด<br><span class="font-normal text-xs">(6 คะแนน)</span></th>
+                  <th class="w-24">3.สามัคคี ตรงต่อเวลา<br><span class="font-normal text-xs">(6 คะแนน)</span></th>
+                  <th colspan="3" class="bg-ocean-100">ผลการประเมิน (รวม 20 คะแนน)</th>
+                  <th rowspan="2" class="min-w-[150px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th>เต็ม 8</th>
+                  <th>เต็ม 6</th>
+                  <th>เต็ม 6</th>
+                  <th class="w-16 bg-ocean-50">รวม</th>
+                  <th class="w-20 bg-emerald-50 text-emerald-900">ผ่าน (10-20)</th>
+                  <th class="w-20 bg-rose-50 text-rose-900">ไม่ผ่าน (0-9)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id).campfire || { c1: 0, c2: 0, c3: 0, sup: s.leader };
+                  const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0);
+                  const isPass = sum >= 10;
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${scoreInput('campfire', s.id, 'c1', d.c1, 8)}</td>
+                      <td class="text-center">${scoreInput('campfire', s.id, 'c2', d.c2, 6)}</td>
+                      <td class="text-center">${scoreInput('campfire', s.id, 'c3', d.c3, 6)}</td>
+                      <td class="text-center font-extrabold bg-ocean-50/50" id="sum-campfire-${s.id}">${sum}</td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="pass-campfire-${s.id}">${isPass ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="fail-campfire-${s.id}">${!isPass ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput('campfire', s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 text-xs text-slate-700 space-y-0.5 leading-relaxed">
+            <p class="font-bold">*การประเมินตัวชี้วัดทุกข้อ ให้เป็นดุลพินิจของผู้กำกับลูกเสือ</p>
+            <p><strong>หมายเหตุ</strong> &nbsp;&nbsp;1. มีความคิดสร้างสรรค์ กล้าแสดงออก</p>
+            <p class="pl-12">2. เนื้อหามีคติ ข้อคิด เตือนใจ</p>
+            <p class="pl-12">3. มีความสามัคคี ตรงต่อเวลา ระบบหมู่</p>
+          </div>
+        `;
+      }
+
+      // 7. ผจญภัย (รวม 20 คะแนน: 10 + 5 + 5 | ผ่าน 10-20, ไม่ผ่าน 0-9)
+      if (menuKey === 'adventure') {
+        const meta = formMeta.adventure || {};
+        return `
+          ${renderOfficialFormHeader('แบบบันทึกผลกิจกรรมฐานผจญภัย', 'station', meta.station, 'adventure')}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[170px]">ชื่อ - สกุล</th>
+                  <th class="w-24">1.ระบบหมู่<br><span class="font-normal text-xs">(10 คะแนน)</span></th>
+                  <th class="w-24">2.ทำคิด แก้ปัญหา<br><span class="font-normal text-xs">(5 คะแนน)</span></th>
+                  <th class="w-24">3.เข้าร่วมกิจกรรม<br><span class="font-normal text-xs">(5 คะแนน)</span></th>
+                  <th colspan="3" class="bg-ocean-100">ผลการประเมิน (รวม 20 คะแนน)</th>
+                  <th rowspan="2" class="min-w-[150px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th>เต็ม 10</th>
+                  <th>เต็ม 5</th>
+                  <th>เต็ม 5</th>
+                  <th class="w-16 bg-ocean-50">รวม</th>
+                  <th class="w-20 bg-emerald-50 text-emerald-900">ผ่าน (10-20)</th>
+                  <th class="w-20 bg-rose-50 text-rose-900">ไม่ผ่าน (0-9)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id).adventure || { c1: 0, c2: 0, c3: 0, sup: s.leader };
+                  const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0);
+                  const isPass = sum >= 10;
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${scoreInput('adventure', s.id, 'c1', d.c1, 10)}</td>
+                      <td class="text-center">${scoreInput('adventure', s.id, 'c2', d.c2, 5)}</td>
+                      <td class="text-center">${scoreInput('adventure', s.id, 'c3', d.c3, 5)}</td>
+                      <td class="text-center font-extrabold bg-ocean-50/50" id="sum-adventure-${s.id}">${sum}</td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="pass-adventure-${s.id}">${isPass ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="fail-adventure-${s.id}">${!isPass ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput('adventure', s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 text-xs text-slate-700">
+            <p class="font-bold">*การประเมินตัวชี้วัดทุกข้อ ให้เป็นดุลพินิจของผู้กำกับลูกเสือ</p>
+          </div>
+        `;
+      }
+
+      // 8. บุกเบิก (รวม 10 คะแนน: 4 + 3 + 3 | ผ่าน 5-10, ไม่ผ่าน 0-4)
+      if (menuKey === 'pioneering') {
+        const meta = formMeta.pioneering || {};
+        return `
+          ${renderOfficialFormHeader('แบบบันทึกผลกิจกรรมฐานบุกเบิก', 'station', meta.station, 'pioneering')}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[170px]">ชื่อ - สกุล</th>
+                  <th class="w-24">1.มั่นคงแข็งแรง<br><span class="font-normal text-xs">(4 คะแนน)</span></th>
+                  <th class="w-24">2.ความถูกต้องของเงื่อน<br><span class="font-normal text-xs">(3 คะแนน)</span></th>
+                  <th class="w-24">3.บรรลุภารกิจ<br><span class="font-normal text-xs">(3 คะแนน)</span></th>
+                  <th colspan="3" class="bg-ocean-100">ผลการประเมิน (รวม 10 คะแนน)</th>
+                  <th rowspan="2" class="min-w-[150px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th>เต็ม 4</th>
+                  <th>เต็ม 3</th>
+                  <th>เต็ม 3</th>
+                  <th class="w-16 bg-ocean-50">รวม</th>
+                  <th class="w-20 bg-emerald-50 text-emerald-900">ผ่าน (5-10)</th>
+                  <th class="w-20 bg-rose-50 text-rose-900">ไม่ผ่าน (0-4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id).pioneering || { c1: 0, c2: 0, c3: 0, sup: s.leader };
+                  const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0);
+                  const isPass = sum >= 5;
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">${scoreInput('pioneering', s.id, 'c1', d.c1, 4)}</td>
+                      <td class="text-center">${scoreInput('pioneering', s.id, 'c2', d.c2, 3)}</td>
+                      <td class="text-center">${scoreInput('pioneering', s.id, 'c3', d.c3, 3)}</td>
+                      <td class="text-center font-extrabold bg-ocean-50/50" id="sum-pioneering-${s.id}">${sum}</td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="pass-pioneering-${s.id}">${isPass ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="fail-pioneering-${s.id}">${!isPass ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput('pioneering', s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3 text-xs text-slate-700 space-y-0.5 leading-relaxed">
+            <p class="font-bold">*การประเมินตัวชี้วัดทุกข้อ ให้เป็นดุลพินิจของผู้กำกับลูกเสือ</p>
+            <p><strong>หมายเหตุ</strong> &nbsp;&nbsp;1. เครื่องมือ มีความมั่นคงแข็งแรง มีความคิดสร้างสรรค์ ปลอดภัย</p>
+            <p class="pl-12">2. เครื่องมือ มีการใช้เงื่อนที่ถูกต้อง มีประสิทธิภาพ ตรงตามเวลา</p>
+            <p class="pl-12">3. ระบบหมู่ บรรลุภารกิจ เป้าหมายแม่นยำ สนุกสนาน</p>
+          </div>
+        `;
+      }
+
+      // 9. รับส่ง-สิ่งของ
+      if (menuKey === 'logistics') {
+        const meta = formMeta.logistics || {};
+        return `
+          ${renderOfficialFormHeader('แบบบันทึกผลรับส่ง-สิ่งของ', 'station', meta.station, 'logistics')}
+          <div class="overflow-x-auto">
+            <table class="doc-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="w-16">ลูกเสือชั้น</th>
+                  <th rowspan="2" class="w-12">กอง</th>
+                  <th rowspan="2" class="w-12">หมู่</th>
+                  <th rowspan="2" class="min-w-[180px]">ชื่อ - สกุล</th>
+                  <th rowspan="2" class="w-28">1.รับแล้ว</th>
+                  <th rowspan="2" class="w-28">2.ยังไม่ได้รับ</th>
+                  <th colspan="2" class="bg-ocean-100">ผลการประเมิน</th>
+                  <th rowspan="2" class="min-w-[160px]">ลงชื่อผู้กำกับ</th>
+                </tr>
+                <tr>
+                  <th class="w-28 bg-emerald-50 text-emerald-900">มารับ</th>
+                  <th class="w-28 bg-rose-50 text-rose-900">ยังไม่ได้มารับ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const d = getStudentRecord(s.id).logistics || { status: 'pending', sup: s.leader };
+                  const isReceived = d.status === 'received';
+                  return `
+                    <tr class="hover:bg-sea-50/60">
+                      <td class="text-center">${s.grade}</td>
+                      <td class="text-center">${s.troop}</td>
+                      <td class="text-center">${s.patrol}</td>
+                      <td class="text-left font-medium">${s.name}</td>
+                      <td class="text-center">
+                        <input type="radio" name="log-${s.id}" ${isReceived ? 'checked' : ''} onchange="updateLogistics('${s.id}', 'received')" class="w-4 h-4 accent-ocean-600 cursor-pointer" />
+                      </td>
+                      <td class="text-center">
+                        <input type="radio" name="log-${s.id}" ${!isReceived ? 'checked' : ''} onchange="updateLogistics('${s.id}', 'pending')" class="w-4 h-4 accent-rose-600 cursor-pointer" />
+                      </td>
+                      <td class="text-center font-extrabold text-emerald-700 text-base" id="log-yes-${s.id}">${isReceived ? '✓' : ''}</td>
+                      <td class="text-center font-extrabold text-rose-700 text-base" id="log-no-${s.id}">${!isReceived ? '✓' : ''}</td>
+                      <td class="text-center">${supervisorInput('logistics', s.id, d.sup ?? s.leader)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderOfficialFormHeader(title, subType, metaVal, menuKey) {
+      let subLine = '';
+      if (subType === 'station') {
+        const val = (typeof metaVal === 'string' ? metaVal : '') || '';
+        subLine = `
+          <div class="text-sm font-semibold text-slate-800 mt-1">
+            ฐาน/กิจกรรม <input type="text" value="${val}" onchange="updateFormMeta('${menuKey}', 'station', this.value)" placeholder="................................................................................" class="dotted-input w-72 sm:w-96 text-center" />
+          </div>
+        `;
+      } else if (subType === 'date') {
+        const m = metaVal || {};
+        subLine = `
+          <div class="text-sm font-semibold text-slate-800 mt-1">
+            วันที่ <input type="text" value="${m.day || ''}" onchange="updateFormMeta('${menuKey}', 'day', this.value)" placeholder="........" class="dotted-input w-14 text-center" />
+            เดือน <input type="text" value="${m.month || ''}" onchange="updateFormMeta('${menuKey}', 'month', this.value)" placeholder="............................" class="dotted-input w-36 text-center" />
+            พ.ศ. <input type="text" value="${m.year || ''}" onchange="updateFormMeta('${menuKey}', 'year', this.value)" placeholder=".........." class="dotted-input w-20 text-center" />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mb-4">
+          <div class="text-center">
+            <h3 class="text-lg sm:text-xl font-extrabold text-sea-900">${title}</h3>
+            ${subLine}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 mt-3 bg-sea-50/70 px-3 py-2 rounded-lg border border-sea-100">
+            <strong>คำชี้แจง</strong> ให้ผู้ประเมินทำเครื่องหมายถูก ✓ ลงช่องผ่าน ✓ไม่ผ่านตามรายการประเมินพร้อม ..............................................................
+          </p>
+        </div>
+      `;
+    }
+
+    function scoreInput(menuKey, sid, field, val, maxVal) {
+      return `
+        <input
+          type="number"
+          min="0"
+          max="${maxVal}"
+          step="1"
+          value="${Number(val) || 0}"
+          oninput="updateScoreField('${menuKey}', '${sid}', '${field}', this.value, ${maxVal})"
+          class="w-14 text-center font-bold text-sea-900 bg-sky-50/60 border border-sea-300 rounded-lg py-1 focus:outline-none focus:border-ocean-600 focus:bg-white"
+        />
+      `;
+    }
+
+    function supervisorInput(menuKey, sid, val) {
+      return `
+        <input
+          type="text"
+          value="${val || ''}"
+          placeholder="ลงชื่อผู้กำกับ"
+          onchange="updateSupervisorField('${menuKey}', '${sid}', this.value)"
+          class="sup-input-field w-full text-center text-xs sm:text-sm text-slate-800 border-b border-dotted border-slate-400 bg-transparent px-1 py-0.5 focus:outline-none focus:border-ocean-600"
+        />
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. LIVE SCORE & STATUS HANDLERS
+    // -------------------------------------------------------------------------
+    function updateFormMeta(menuKey, key, val) {
+      if (!formMeta[menuKey]) formMeta[menuKey] = {};
+      formMeta[menuKey][key] = val;
+      saveToLocalStorage();
+    }
+
+    function updateAttendance(sid, statusVal) {
+      const r = getStudentRecord(sid);
+      r.attendance = statusVal;
+      saveToLocalStorage();
+      renderActivityWorkspace();
+      showToast(`อัปเดตสถานะการเข้าร่วมกิจกรรมเรียบร้อย`, 'success');
+    }
+
+    function updateScoreField(menuKey, sid, field, rawVal, maxVal) {
+      let num = parseInt(rawVal, 10);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > maxVal) {
+        num = maxVal;
+        event.target.value = maxVal;
+      }
+
+      const r = getStudentRecord(sid);
+      if (!r[menuKey]) r[menuKey] = {};
+      r[menuKey][field] = num;
+
+      const d = r[menuKey];
+      const sum = (Number(d.c1)||0) + (Number(d.c2)||0) + (Number(d.c3)||0) + (Number(d.c4)||0);
+      const is20PointForm = ['hiking', 'campfire', 'adventure'].includes(menuKey);
+      const passThreshold = is20PointForm ? 10 : 5;
+      const isPass = sum >= passThreshold;
+
+      const sumEl  = document.getElementById(`sum-${menuKey}-${sid}`);
+      const passEl = document.getElementById(`pass-${menuKey}-${sid}`);
+      const failEl = document.getElementById(`fail-${menuKey}-${sid}`);
+
+      if (sumEl)  sumEl.textContent  = sum;
+      if (passEl) passEl.textContent = isPass ? '✓' : '';
+      if (failEl) failEl.textContent = !isPass ? '✓' : '';
+
+      saveToLocalStorage();
+    }
+
+    function updateSupervisorField(menuKey, sid, val) {
+      const r = getStudentRecord(sid);
+      if (!r[menuKey]) r[menuKey] = {};
+      r[menuKey].sup = val;
+      saveToLocalStorage();
+    }
+
+    function updateLogistics(sid, statusVal) {
+      const r = getStudentRecord(sid);
+      if (!r.logistics) r.logistics = {};
+      r.logistics.status = statusVal;
+
+      const yesEl = document.getElementById(`log-yes-${sid}`);
+      const noEl  = document.getElementById(`log-no-${sid}`);
+      if (yesEl) yesEl.textContent = statusVal === 'received' ? '✓' : '';
+      if (noEl)  noEl.textContent  = statusVal !== 'received' ? '✓' : '';
+
+      saveToLocalStorage();
+    }
+
+    function applyGlobalSupervisor() {
+      const name = document.getElementById('global-supervisor-input').value.trim();
+      if (!name) {
+        showToast('กรุณากรอกชื่อ-สกุลผู้กำกับก่อนกดปุ่มใช้ทุกแถว', 'warning');
+        return;
+      }
+      const list = getFilteredRecordingStudents();
+      list.forEach(s => {
+        const r = getStudentRecord(s.id);
+        if (r[currentActivityMenu]) {
+          r[currentActivityMenu].sup = name;
+        }
+      });
+      saveToLocalStorage();
+      renderActivityWorkspace();
+      showToast(`ใส่ชื่อผู้กำกับ "${name}" ลงในรายการที่แสดงทั้งหมดแล้ว`, 'success');
+    }
+
+    function fillMaxScoresForCurrent() {
+      const maxMap = {
+        hiking:     { c1: 8, c2: 6, c3: 6 },
+        camp1:      { c1: 3, c2: 2, c3: 2, c4: 3 },
+        cooking:    { c1: 3, c2: 2, c3: 3, c4: 2 },
+        camp2:      { c1: 3, c2: 2, c3: 2, c4: 3 },
+        campfire:   { c1: 8, c2: 6, c3: 6 },
+        adventure:  { c1: 10, c2: 5, c3: 5 },
+        pioneering: { c1: 4, c2: 3, c3: 3 }
+      };
+      const template = maxMap[currentActivityMenu];
+      if (!template) return;
+
+      const list = getFilteredRecordingStudents();
+      list.forEach(s => {
+        const r = getStudentRecord(s.id);
+        r[currentActivityMenu] = { ...r[currentActivityMenu], ...template };
+      });
+      saveToLocalStorage();
+      renderActivityWorkspace();
+      showToast('ให้คะแนนเต็มสำหรับรายการที่แสดงเรียบร้อยแล้ว', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. REPORT PREVIEW & GOOGLE DRIVE PDF EXPORT
+    // -------------------------------------------------------------------------
+    function renderReportPreview() {
+      const type   = document.getElementById('rep-type-select').value;
+      const grade  = document.getElementById('rep-grade-select').value;
+      const troop  = document.getElementById('rep-troop-select').value;
+      const patrol = document.getElementById('rep-patrol-select').value;
+
+      const container = document.getElementById('report-preview-container');
+
+      if (type === 'dashboard') {
+        renderDashboard();
+        container.innerHTML = document.getElementById('dashboard-print-area').innerHTML;
+        return;
+      }
+
+      const list = students.filter(s => {
+        if (grade !== 'ALL' && s.grade !== grade) return false;
+        if (troop !== 'ALL' && String(s.troop) !== troop) return false;
+        if (patrol !== 'ALL' && String(s.patrol) !== patrol) return false;
+        return true;
+      });
+
+      container.innerHTML = buildFormHTML(type, list);
+    }
+
+    function exportReportToGoogleDrive() {
+      const typeSelect = document.getElementById('rep-type-select');
+      const reportTitle = typeSelect.options[typeSelect.selectedIndex].text;
+      const htmlBody = document.getElementById('report-preview-container').innerHTML;
+
+      if (!isGoogleAppsScript) {
+        showToast('กำลังเปิดหน้าต่างพิมพ์ PDF (หากต้องการบันทึกเข้า Google Drive อัตโนมัติ ให้เปิดผ่านลิงก์ Web App ของ Google Apps Script)', 'info');
+        window.print();
+        return;
+      }
+
+      showToast('กำลังสร้างไฟล์ PDF (แนวนอน) และบันทึกลง Google Drive...', 'info');
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res && res.status === 'success') {
+            showToast(`บันทึกไฟล์ "${res.fileName}" ลง Google Drive สำเร็จ!`, 'success');
+            window.open(res.fileUrl, '_blank');
+          } else {
+            showToast('ไม่สามารถสร้างไฟล์ได้: ' + (res?.message || ''), 'error');
+          }
+        })
+        .withFailureHandler((err) => {
+          showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
+        })
+        .savePdfReportToDrive(reportTitle, htmlBody);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. CSV EXPORT (UTF-8 BOM FOR THAI EXCEL SUPPORT)
+    // -------------------------------------------------------------------------
+    function downloadCSV(filename, rows) {
+      const csvContent = '\uFEFF' + rows.map(row =>
+        row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')
+      ).join('\r\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`ดาวน์โหลดไฟล์ ${filename} เรียบร้อยแล้ว`, 'success');
+    }
+
+    function exportDashboardCSV() {
+      const headers = ['เลขที่', 'รหัสประจำตัว', 'ชื่อ - สกุล', 'ชั้น', 'ห้อง', 'กอง', 'หมู่', 'สถานะเข้าค่าย', 'เดินทางไกล(20)', 'ผจญภัย(20)', 'ตรวจค่าย1(10)', 'ตรวจค่าย2(10)', 'สูทกรรม(10)', 'รอบกองไฟ(20)', 'บุกเบิก(10)', 'รวม(100)', 'ระดับคุณภาพ', 'ผ/มผ'];
+      const rows = [headers];
+      students.forEach(s => {
+        const r = getStudentRecord(s.id);
+        const sc = calculateStudentScores100(s.id);
+        rows.push([
+          s.no, s.id, s.name, s.grade, s.room, s.troop, s.patrol,
+          r.attendance, sc.hiking, sc.adventure, sc.camp1, sc.camp2,
+          sc.cooking, sc.campfire, sc.pioneering, sc.total, sc.quality, sc.passFail
+        ]);
+      });
+      downloadCSV('สรุปคะแนนลูกเสือ_โรงเรียนจอมทอง_2570.csv', rows);
+    }
+
+    function exportCurrentFormCSV() {
+      exportDashboardCSV();
+    }
+
+    function exportFullSystemCSV() {
+      exportDashboardCSV();
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. MANAGE STUDENTS (ADD / DELETE / RESET SAMPLE)
+    // -------------------------------------------------------------------------
+    function renderManageStudents() {
+      const tbody = document.getElementById('manage-students-tbody');
+      tbody.innerHTML = students.map(s => `
+        <tr class="hover:bg-sea-50">
+          <td class="text-center">${s.no}</td>
+          <td class="text-center font-mono">${s.id}</td>
+          <td class="text-left font-medium">${s.name}</td>
+          <td class="text-center">${s.grade}</td>
+          <td class="text-center">${s.room}</td>
+          <td class="text-center">${s.patrol}</td>
+          <td class="text-center">${s.troop}</td>
+          <td class="text-left">${s.leader}</td>
+          <td class="text-center">
+            <button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold cursor-pointer">
+              ลบ
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addNewStudent(e) {
+      e.preventDefault();
+      const newStu = {
+        no: Number(document.getElementById('new-stu-no').value),
+        id: document.getElementById('new-stu-id').value.trim(),
+        name: document.getElementById('new-stu-name').value.trim(),
+        grade: document.getElementById('new-stu-grade').value,
+        room: document.getElementById('new-stu-room').value.trim(),
+        patrol: document.getElementById('new-stu-patrol').value.trim(),
+        troop: document.getElementById('new-stu-troop').value.trim(),
+        leader: document.getElementById('new-stu-leader').value.trim()
+      };
+
+      if (students.some(s => s.id === newStu.id)) {
+        showToast('รหัสประจำตัวนักเรียนนี้มีอยู่ในระบบแล้ว', 'warning');
+        return;
+      }
+
+      students.push(newStu);
+      getStudentRecord(newStu.id);
+      saveToLocalStorage();
+      if (isGoogleAppsScript) {
+        google.script.run.syncStudentsToSheet(students);
+      }
+      e.target.reset();
+      refreshAllViews();
+      showToast(`เพิ่มข้อมูล "${newStu.name}" เรียบร้อยแล้ว`, 'success');
+    }
+
+    function deleteStudent(sid) {
+      students = students.filter(s => s.id !== sid);
+      delete records[sid];
+      saveToLocalStorage();
+      if (isGoogleAppsScript) {
+        google.script.run.syncStudentsToSheet(students);
+      }
+      refreshAllViews();
+      showToast('ลบรายชื่อเรียบร้อยแล้ว', 'info');
+    }
+
+    function resetSampleData() {
+      students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      records  = createDefaultSampleRecords(students);
+      saveToLocalStorage();
+      if (isGoogleAppsScript) {
+        google.script.run.syncStudentsToSheet(students);
+        google.script.run.syncRecordsToSheet(records, formMeta);
+      }
+      refreshAllViews();
+      showToast('โหลดข้อมูลตัวอย่างโรงเรียนจอมทอง ม.1-3 เรียบร้อยแล้ว', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. TOAST NOTIFICATION SYSTEM
+    // -------------------------------------------------------------------------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 border-emerald-400 text-white',
+        info:    'bg-sea-700 border-sea-400 text-white',
+        warning: 'bg-amber-600 border-amber-300 text-white',
+        error:   'bg-rose-600 border-rose-400 text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        info:    'fa-circle-info',
+        warning: 'fa-triangle-exclamation',
+        error:   'fa-circle-xmark'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-bold transition-all duration-300 transform translate-x-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
