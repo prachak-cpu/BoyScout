@@ -370,7 +370,7 @@
             <div id="teacher-cloud-bar" class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
               <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-100">
                 <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                <span id="sync-status-text">พร้อมเชื่อมต่อ Google Sheets</span>
+                <span id="sync-status-text">กำลังเชื่อมต่อ Google Sheets...</span>
               </span>
               <button onclick="syncWithGoogleCloud(true)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 transition cursor-pointer">
                 <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -1132,19 +1132,56 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT APPLICATION LOGIC (LOGIN + GOOGLE SHEETS + BULK CSV)         -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (GITHUB PAGES + GOOGLE APPS SCRIPT API)    -->
   <!-- ======================================================================= -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. STATE, SHEET_ID, ACCOUNTS & DEFAULT SAMPLE DATA
+    // 1. STATE, SHEET_ID, GAS_API_URL & BRIDGE RUNNER
     // -------------------------------------------------------------------------
     const TARGET_SHEET_ID      = '1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE';
+    const GAS_API_URL          = 'https://script.google.com/macros/s/AKfycbxW-V5wgoeIAQpcY6MJgRXsRXpcNacu1_q8JtQLa3gyGiSINw9ZF0vHUbKPnIg1h74o6w/exec';
+
     const STORAGE_KEY_STUDENTS = 'ct_scout_students_v3';
     const STORAGE_KEY_RECORDS  = 'ct_scout_records_v3';
     const STORAGE_KEY_META     = 'ct_scout_meta_v3';
     const SESSION_KEY_AUTH     = 'ct_scout_auth_session_v1';
 
-    // บัญชีครูเริ่มต้น
+    // ตัวเชื่อมต่อ API สำหรับหน้าเว็บที่โฮสต์บน GitHub Pages
+    if (typeof window.google === 'undefined' && GAS_API_URL.startsWith('https://')) {
+      const createRunner = (onSuccess = null, onFailure = null) => {
+        const invoke = (action, ...args) => {
+          fetch(GAS_API_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, args })
+          })
+            .then(res => res.json())
+            .then(data => { if (onSuccess) onSuccess(data); })
+            .catch(err => { if (onFailure) onFailure(err); });
+        };
+
+        return {
+          withSuccessHandler: (fn) => createRunner(fn, onFailure),
+          withFailureHandler: (fn) => createRunner(onSuccess, fn),
+          authenticateUser: (u, p) => invoke('authenticateUser', u, p),
+          getInitialData: () => invoke('getInitialData'),
+          syncStudentsToSheet: (students) => invoke('syncStudentsToSheet', students),
+          syncRecordsToSheet: (records, meta) => invoke('syncRecordsToSheet', records, meta),
+          savePdfReportToDrive: (title, html) => invoke('savePdfReportToDrive', title, html)
+        };
+      };
+
+      window.google = {
+        script: {
+          get run() {
+            return createRunner();
+          }
+        }
+      };
+    }
+
+    // บัญชีครูเริ่มต้น (สำรองกรณีออฟไลน์)
     const DEFAULT_TEACHERS = [
       { username: '0301', password: '0301', name: 'นายประจักษ์  ศรีวิทะ', position: 'ครูผู้กำกับลูกเสือ' }
     ];
@@ -1158,24 +1195,18 @@
     let isGoogleAppsScript = (typeof google !== 'undefined' && google.script && google.script.run);
 
     const DEFAULT_STUDENTS = [
-      // นักเรียนตัวอย่างสำหรับทดสอบ Login (24032 / เด็กชายธนพล ใจมณี)
       { no: 1, id: '24032', name: 'เด็กชายธนพล ใจมณี', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
-      // ม.1 กอง 1 หมู่ 1
       { no: 2, id: '69101', name: 'ด.ช.กิตติกวิน อินต๊ะวงศ์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 3, id: '69102', name: 'ด.ช.ณัฐดนัย คำมูล', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 4, id: '69103', name: 'ด.ช.ธนกฤต จันทร์ทิพย์', grade: 'ม.1', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
-      // ม.1 กอง 1 หมู่ 2
       { no: 5, id: '69105', name: 'ด.ญ.กัญญารัตน์ ศรีบุญเรือง', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 6, id: '69106', name: 'ด.ญ.พิมพ์ชนก แสงคำ', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 7, id: '69107', name: 'ด.ญ.วรัญญา ไชยชนะ', grade: 'ม.1', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
-      // ม.2 กอง 1 หมู่ 1
       { no: 8, id: '68201', name: 'ด.ช.ชินกฤต มณีรัตน์', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 9, id: '68202', name: 'ด.ช.ปิยวัฒน์ สุขสำราญ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 10, id: '68203', name: 'ด.ช.ศุภกร ทองคำ', grade: 'ม.2', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
-      // ม.2 กอง 1 หมู่ 2
       { no: 11, id: '68204', name: 'ด.ญ.ณัฐณิชา แก้วมณี', grade: 'ม.2', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
       { no: 12, id: '68205', name: 'ด.ญ.ธัญญารัตน์ อุปนันท์', grade: 'ม.2', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
-      // ม.3 กอง 1 หมู่ 1
       { no: 13, id: '67301', name: 'นายพัชรพล สมบัติมาก', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 14, id: '67302', name: 'นายธีรภัทร บุญมา', grade: 'ม.3', room: '1', patrol: '1', troop: '1', leader: 'นายประจักษ์  ศรีวิทะ' },
       { no: 15, id: '67303', name: 'น.ส.กมลชนก ไชยวงศ์', grade: 'ม.3', room: '2', patrol: '2', troop: '1', leader: 'ครูสุพรรณี ใจดี' },
@@ -1211,7 +1242,7 @@
       }
 
       if (isGoogleAppsScript) {
-        updateSyncBadge('กำลังเชื่อมต่อ Google Sheets...', 'amber');
+        updateSyncBadge('กำลังเชื่อมต่อฐานข้อมูล Google Sheets...');
         google.script.run
           .withSuccessHandler((res) => {
             if (res && res.status === 'success') {
@@ -1230,18 +1261,18 @@
               if (res.sheetUrl) {
                 document.getElementById('open-sheet-link').href = res.sheetUrl;
               }
-              updateSyncBadge('เชื่อมต่อ Google Sheets (1e6P8...24gYE) สำเร็จ', 'emerald');
+              updateSyncBadge('เชื่อมต่อ Google Sheets (1e6P8...24gYE) สำเร็จ');
               if (currentAuthSession) applyAuthenticatedSession(currentAuthSession);
             } else {
-              updateSyncBadge('โหมดออฟไลน์ (LocalStorage)', 'sky');
+              updateSyncBadge('โหมดออฟไลน์ (LocalStorage)');
             }
           })
           .withFailureHandler(() => {
-            updateSyncBadge('โหมดเบราว์เซอร์ (LocalStorage)', 'sky');
+            updateSyncBadge('โหมดเบราว์เซอร์ (LocalStorage)');
           })
           .getInitialData();
       } else {
-        updateSyncBadge('โหมดเบราว์เซอร์ (LocalStorage + พร้อมซิงค์ Sheets)', 'sky');
+        updateSyncBadge('โหมดเบราว์เซอร์ (LocalStorage)');
       }
 
       if (currentAuthSession) {
@@ -1308,26 +1339,23 @@
       processLogin(selectedLoginRole, username, password);
     }
 
+    function fallbackLocalLogin(role, username, password) {
+      if (role === 'teacher') {
+        const teacher = DEFAULT_TEACHERS.find(t => t.username === username && t.password === password);
+        if (teacher) return { role: 'teacher', user: teacher };
+      } else if (role === 'student') {
+        const stu = students.find(s => String(s.id).trim() === username && String(s.id).trim() === password);
+        if (stu) return { role: 'student', user: stu };
+      }
+      return null;
+    }
+
     function processLogin(role, username, password) {
       const errorBox  = document.getElementById('login-error-box');
       const errorText = document.getElementById('login-error-text');
       const submitBtn = document.getElementById('login-submit-btn');
 
       errorBox.classList.add('hidden');
-
-      if (role === 'teacher') {
-        const teacher = DEFAULT_TEACHERS.find(t => t.username === username && t.password === password);
-        if (teacher) {
-          completeLogin({ role: 'teacher', user: teacher });
-          return;
-        }
-      } else if (role === 'student') {
-        const stu = students.find(s => String(s.id).trim() === username && String(s.id).trim() === password);
-        if (stu) {
-          completeLogin({ role: 'student', user: stu });
-          return;
-        }
-      }
 
       if (isGoogleAppsScript) {
         submitBtn.disabled = true;
@@ -1353,15 +1381,25 @@
           .withFailureHandler(() => {
             submitBtn.disabled = false;
             submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i><span>เข้าสู่ระบบ</span>`;
-            errorText.textContent = 'ชื่อผู้ใช้ (Username) หรือรหัสผ่าน (Password) ไม่ถูกต้อง';
-            errorBox.classList.remove('hidden');
+            const localSession = fallbackLocalLogin(role, username, password);
+            if (localSession) {
+              completeLogin(localSession);
+            } else {
+              errorText.textContent = 'ชื่อผู้ใช้ (Username) หรือรหัสผ่าน (Password) ไม่ถูกต้อง';
+              errorBox.classList.remove('hidden');
+            }
           })
           .authenticateUser(username, password);
       } else {
-        errorText.textContent = role === 'teacher'
-          ? 'รหัสผ่านครูไม่ถูกต้อง (ทดสอบครู: 0301 / 0301)'
-          : 'ไม่พบรหัสประจำตัวนักเรียนในระบบ หรือรหัสผ่านไม่ถูกต้อง (ทดสอบนักเรียน: 24032)';
-        errorBox.classList.remove('hidden');
+        const localSession = fallbackLocalLogin(role, username, password);
+        if (localSession) {
+          completeLogin(localSession);
+        } else {
+          errorText.textContent = role === 'teacher'
+            ? 'รหัสผ่านครูไม่ถูกต้อง (ทดสอบครู: 0301 / 0301)'
+            : 'ไม่พบรหัสประจำตัวนักเรียนในระบบ หรือรหัสผ่านไม่ถูกต้อง (ทดสอบนักเรียน: 24032)';
+          errorBox.classList.remove('hidden');
+        }
       }
     }
 
@@ -1571,20 +1609,20 @@
     function syncWithGoogleCloud(notify = true) {
       saveToLocalStorage();
       if (!isGoogleAppsScript) {
-        if (notify) showToast('บันทึกข้อมูลใน LocalStorage เรียบร้อย (พร้อมซิงค์เข้าชีต 1e6P8...24gYE เมื่อรันบน Google Apps Script)', 'info');
+        if (notify) showToast('บันทึกข้อมูลใน LocalStorage เรียบร้อยแล้ว', 'info');
         return;
       }
-      updateSyncBadge('กำลังซิงค์ข้อมูลขึ้น Google Sheets...', 'amber');
+      updateSyncBadge('กำลังซิงค์ข้อมูลขึ้น Google Sheets...');
       google.script.run
         .withSuccessHandler((res) => {
-          updateSyncBadge('ซิงค์ Google Sheets (1e6P8...24gYE) สำเร็จแล้ว', 'emerald');
+          updateSyncBadge('ซิงค์ Google Sheets (1e6P8...24gYE) สำเร็จแล้ว');
           if (res && res.sheetUrl) {
             document.getElementById('open-sheet-link').href = res.sheetUrl;
           }
           if (notify) showToast('บันทึกและซิงค์ข้อมูลขึ้น Google Sheets สำเร็จ!', 'success');
         })
         .withFailureHandler((err) => {
-          updateSyncBadge('ซิงค์ไม่สำเร็จ (บันทึกในเครื่องแล้ว)', 'rose');
+          updateSyncBadge('ซิงค์ไม่สำเร็จ (บันทึกในเครื่องแล้ว)');
           if (notify) showToast('เกิดข้อผิดพลาดในการซิงค์: ' + err.message, 'error');
         })
         .syncRecordsToSheet(records, formMeta);
@@ -1856,15 +1894,15 @@
       saveToLocalStorage();
 
       if (isGoogleAppsScript) {
-        updateSyncBadge(`กำลังอัปโหลดรายชื่อ ${students.length} คน ขึ้น Google Sheets...`, 'amber');
+        updateSyncBadge(`กำลังอัปโหลดรายชื่อ ${students.length} คน ขึ้น Google Sheets...`);
         google.script.run
           .withSuccessHandler(() => {
             google.script.run.syncRecordsToSheet(records, formMeta);
-            updateSyncBadge('ซิงค์รายชื่อและคะแนนขึ้น Google Sheets สำเร็จ', 'emerald');
+            updateSyncBadge('ซิงค์รายชื่อและคะแนนขึ้น Google Sheets สำเร็จ');
             showToast(`นำเข้าและซิงค์รายชื่อ ${importedCount} คน ขึ้น Google Sheets เรียบร้อยแล้ว!`, 'success');
           })
           .withFailureHandler((err) => {
-            updateSyncBadge('บันทึกในเบราว์เซอร์แล้ว (ซิงค์ไม่สำเร็จ)', 'rose');
+            updateSyncBadge('บันทึกในเบราว์เซอร์แล้ว (ซิงค์ไม่สำเร็จ)');
             showToast('นำเข้าข้อมูลในเครื่องสำเร็จ แต่ซิงค์ Sheets ไม่สำเร็จ: ' + err.message, 'warning');
           })
           .syncStudentsToSheet(students);
@@ -2736,7 +2774,7 @@
           max="${maxVal}"
           step="1"
           value="${Number(val) || 0}"
-          oninput="updateScoreField('${menuKey}', '${sid}', '${field}', this.value, ${maxVal})"
+          oninput="updateScoreField('${menuKey}', '${sid}', '${field}', this.value, ${maxVal}, this)"
           class="w-14 text-center font-bold text-sea-900 bg-sky-50/60 border border-sea-300 rounded-lg py-1 focus:outline-none focus:border-ocean-600 focus:bg-white"
         />
       `;
@@ -2771,12 +2809,12 @@
       showToast(`อัปเดตสถานะการเข้าร่วมกิจกรรมเรียบร้อย`, 'success');
     }
 
-    function updateScoreField(menuKey, sid, field, rawVal, maxVal) {
+    function updateScoreField(menuKey, sid, field, rawVal, maxVal, inputEl) {
       let num = parseInt(rawVal, 10);
       if (isNaN(num) || num < 0) num = 0;
       if (num > maxVal) {
         num = maxVal;
-        event.target.value = maxVal;
+        if (inputEl) inputEl.value = maxVal;
       }
 
       const r = getStudentRecord(sid);
@@ -2894,7 +2932,6 @@
       const htmlBody = document.getElementById('report-preview-container').innerHTML;
 
       if (!isGoogleAppsScript) {
-        showToast('กำลังเปิดหน้าต่างพิมพ์ PDF (หากต้องการบันทึกเข้า Google Drive อัตโนมัติ ให้เปิดผ่านลิงก์ Web App ของ Google Apps Script)', 'info');
         window.print();
         return;
       }
