@@ -1,23 +1,76 @@
 /**
  * ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3 โรงเรียนจอมทอง
- * เชื่อมต่อฐานข้อมูล Google Sheets โดยตรง (SHEET_ID: 1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE)
- * รองรับระบบ Login แยกสิทธิ์ ครู (Teacher) และ นักเรียน (Student) + Google Drive PDF
+ * Back-end API สำหรับเชื่อมต่อหน้าเว็บ GitHub Pages เข้ากับ Google Sheets และ Google Drive
+ * SHEET_ID: 1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE
  * พัฒนาโดย ครูปัง :: ประจักษ์ ศรีวิทะ © 2026
  */
 
 const SHEET_ID = '1e6P8XsSK26LBBTve6q5SIUJ3mjM5UUC3OteyDT24gYE';
 const APP_TITLE = 'ระบบบันทึกกิจกรรมลูกเสือสามัญรุ่นใหญ่ และเนตรนารีสามัญรุ่นใหญ่ ม.1-3 โรงเรียนจอมทอง';
-const DRIVE_FOLDER_NAME = 'รายงานกิจกรรมลูกเสือ_โรงเรียนจอมทอง';
+const DRIVE_FOLDER_NAME = '161jX2VEliVOl5uytFKEbrBMOsY4A-Glm';
 
+/**
+ * รองรับการตรวจสอบสถานะ API ผ่านเบราว์เซอร์ (GET)
+ */
 function doGet(e) {
-  return HtmlService.createHtmlOutputFromFile('index')
-    .setTitle(APP_TITLE)
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  if (e && e.parameter && e.parameter.ui === '1') {
+    return HtmlService.createHtmlOutputFromFile('index')
+      .setTitle(APP_TITLE)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
+
+  return ContentService.createTextOutput(
+    JSON.stringify({
+      status: 'online',
+      sheetId: SHEET_ID,
+      message: 'Chom Thong Scout API Ready'
+    })
+  ).setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
- * เปิดฐานข้อมูลจาก SHEET_ID ที่กำหนด และสร้างชีตย่อยทั้ง 4 ชีตอัตโนมัติหากยังไม่มี
+ * รับคำสั่งจากหน้าเว็บ GitHub Pages (POST JSON)
+ */
+function doPost(e) {
+  try {
+    const rawBody = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const payload = JSON.parse(rawBody);
+    const action = payload.action;
+    const args = payload.args || [];
+    let result;
+
+    switch (action) {
+      case 'authenticateUser':
+        result = authenticateUser(args[0], args[1]);
+        break;
+      case 'getInitialData':
+        result = getInitialData();
+        break;
+      case 'syncStudentsToSheet':
+        result = syncStudentsToSheet(args[0]);
+        break;
+      case 'syncRecordsToSheet':
+        result = syncRecordsToSheet(args[0], args[1]);
+        break;
+      case 'savePdfReportToDrive':
+        result = savePdfReportToDrive(args[0], args[1]);
+        break;
+      default:
+        result = { status: 'error', message: 'ไม่พบคำสั่ง API: ' + action };
+    }
+
+    return ContentService.createTextOutput(JSON.stringify(result))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'error', message: err.toString() })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+/**
+ * เปิดฐานข้อมูลจาก SHEET_ID และสร้างชีตย่อยทั้ง 4 ชีตอัตโนมัติหากยังไม่มี
  */
 function getOrCreateDatabase() {
   const ss = SpreadsheetApp.openById(SHEET_ID);
@@ -74,8 +127,8 @@ function getOrCreateDatabase() {
  */
 function authenticateUser(username, password) {
   try {
-    const u = String(username || '').trim();
-    const p = String(password || '').trim();
+    const u = String(username || '').replace(/^'/, '').trim();
+    const p = String(password || '').replace(/^'/, '').trim();
 
     if (!u || !p) {
       return { status: 'error', message: 'กรุณากรอก Username และ Password ให้ครบถ้วน' };
@@ -87,8 +140,8 @@ function authenticateUser(username, password) {
     const teacherSheet = ss.getSheetByName('Teachers');
     const teacherRows = teacherSheet.getDataRange().getValues();
     for (let i = 1; i < teacherRows.length; i++) {
-      const dbUser = String(teacherRows[i][0] || '').trim();
-      const dbPass = String(teacherRows[i][1] || '').trim();
+      const dbUser = String(teacherRows[i][0] || '').replace(/^'/, '').trim();
+      const dbPass = String(teacherRows[i][1] || '').replace(/^'/, '').trim();
       if (dbUser === u && dbPass === p) {
         return {
           status: 'success',
@@ -106,7 +159,7 @@ function authenticateUser(username, password) {
     const studentSheet = ss.getSheetByName('Students');
     const studentRows = studentSheet.getDataRange().getValues();
     for (let i = 1; i < studentRows.length; i++) {
-      const sid = String(studentRows[i][1] || '').trim();
+      const sid = String(studentRows[i][1] || '').replace(/^'/, '').trim();
       if (sid && sid === u && sid === p) {
         return {
           status: 'success',
@@ -148,7 +201,7 @@ function getInitialData() {
       if (!studentRows[i][1]) continue;
       students.push({
         no: Number(studentRows[i][0]) || i,
-        id: String(studentRows[i][1]).trim(),
+        id: String(studentRows[i][1]).replace(/^'/, '').trim(),
         name: String(studentRows[i][2]).trim(),
         grade: String(studentRows[i][3]).trim(),
         room: String(studentRows[i][4]).trim(),
@@ -161,7 +214,7 @@ function getInitialData() {
     const scoreRows = scoreSheet.getDataRange().getValues();
     const records = {};
     for (let i = 1; i < scoreRows.length; i++) {
-      const sid = String(scoreRows[i][0]).trim();
+      const sid = String(scoreRows[i][0]).replace(/^'/, '').trim();
       if (!sid) continue;
       records[sid] = {
         attendance: scoreRows[i][1] || 'เข้าร่วมกิจกรรม',
